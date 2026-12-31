@@ -4,3 +4,9 @@ Copyright 2026 Mike Huot
 This is a community project. PINE64 and Pine Store Ltd. do not own or run it.
 PINE64, Pinecil, SKADIS, IKEA and CNC Kitchen are names of their owners, who
 are not affiliated with this project and have not endorsed it.
+
+The PINE64 pinecone logo is a trademark of Pine Store Ltd. and is not covered
+by this project's Apache 2.0 license. It appears in cad/lid.step,
+cad/logo.step, stl/lid.stl, stl/logo.stl, print/pinecil-skadis-case-lid.3mf
+and docs/pine64-logo.svg, and in any pictures of the lid. Commercial use of the
+logo needs Pine Store Ltd.'s permission.
