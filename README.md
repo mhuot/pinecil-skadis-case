@@ -43,17 +43,30 @@ The case is about 132 x 93 x 21 mm closed, and that includes the hinges and the 
 
 The 3MF files in [`print/`](print/) are laid out for a Prusa MK4 and have the walls and infill already set. Start there, the STLs aren't turned the right way up for the bed.
 
+### Two colors
+
 - [Plate 1](print/pinecil-skadis-case-plate-1-petg.3mf) has the tray, and the lid with its lettering and pinecone. Load the lid color as filament 1 and the lettering and logo color as filament 2. The letters and the pinecone are only in the first three layers.
 - [Just the lid](print/pinecil-skadis-case-lid.3mf) is the same lid by itself, set up for an MK4S with the MMU3. If you print this one, delete the lid from plate 1 and print only the tray.
 - [Plate 2](print/pinecil-skadis-case-plate-2-petg.3mf) has the hooks and the latch.
 - [Plate 3](print/pinecil-skadis-case-plate-3-tpu.3mf) has the pads, print them with a brim.
+
+### One color
+
+![The one-color case, with the pinecone and lettering engraved into the lid](docs/one-color.png)
+
+- [One plate](print/pinecil-skadis-case-one-color-petg.3mf) has all the PETG parts, about 117 g, with no filament changes.
+- [Plate 3](print/pinecil-skadis-case-plate-3-tpu.3mf) has the same TPU pads as the two-color version.
+
+The pinecone and the lettering are cut 0.6 mm into the lid instead of filled with a second color. They only show as shadow, so I think a mid-tone like gray or green will read better than white or black. Everything else is the same and the parts swap between the two versions.
+
+### Both versions
 
 Leave supports on for the tray, the catch for the latch needs a little. Everything else should print without them.
 
 Before you print the whole thing
 
 1. Measure your adapter. I couldn't find a published size, so the shelf is a guess at 110 mm long and 12 mm across.
-2. Print plate 2 and try a hook in your board. I [measured my SKÅDIS at 6.0 mm thick](https://github.com/mhuot/skadis-bench-frame-mount#measured-not-assumed) and the hooks have about 1 mm to spare behind that.
+2. Print a hook and the latch, and try the hook in your board. They're on plate 2 of the two-color version, or delete the rest of the one-color plate. I [measured my SKÅDIS at 6.0 mm thick](https://github.com/mhuot/skadis-bench-frame-mount#measured-not-assumed) and the hooks have about 1 mm to spare behind that.
 3. Print one pad and see how it bends.
 
 ## Putting it together
