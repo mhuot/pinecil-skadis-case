@@ -4,6 +4,6 @@ part "Logo" {
   color "#1f6b3a"
   made by print(walls: 4, infill: 100, multicolor: true, piece: "lid")
   // PINE64 logo, a trademark of Pine Store Ltd. Commercial use needs their permission
-  logo = import("logo.step")
+  logo = import("logo.step", origin: [0, 0.4 mm, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

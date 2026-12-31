@@ -22,7 +22,7 @@ part "Base tray" {
   // why: the rim stands proud of every tool, so the flat lid swings past without touching them
   let rim_y = -16.2 mm
   // The lid's face, level with the frame round it
-  let face_y = -21.4 mm
+  let face_y = -21.8 mm
   let case_left = -73.8 mm
   let case_right = 68 mm
   let case_w = case_right - case_left
@@ -86,7 +86,7 @@ part "Base tray" {
   }
   frame_rim = extrude(frame_plan, rim_y - face_y + 0.5 mm)
   // why: leans over the lid at 45 degrees or steeper, so it prints without support
-  sketch lean_plan on xy(-frame_w - 6 mm) { lean = polygon([[edge_front - 1 mm, rim_y], [edge_back, rim_y], [edge_front, face_y], [edge_front - 1 mm, face_y]]) }
+  sketch lean_plan on xy(-frame_w - 3.8 mm) { lean = polygon([[edge_front - 1 mm, rim_y], [edge_back, rim_y], [edge_front, face_y], [edge_front - 1 mm, face_y]]) }
   lean = cut(lean_plan, depth: case_h)
   // Round seat for the lid's boss, with a soft ring at its floor that brakes the lid
   sketch seat_plan on xz(-rim_y) { seat = circle(r: 5.75 mm, center: [pivot_x, pivot_z]) }
@@ -108,53 +108,65 @@ part "Base tray" {
   }
   track = cut(track_plan, depth: 4 mm)
 
-  // Eight magnets, two side by side at each spot. Here they slide in from the ends of the tip's and iron's rows, and lie behind a thin skin under the rim
+  // Eight magnets, two in each of four printed carriers. Two carriers slide in here, from the ends of the tip's and iron's rows, and lie behind a thin skin under the rim
   param mag_d = 6 mm in 5..6.2 mm "Magnet diameter"
   param mag_t = 2 mm in 1.5..2 mm "Magnet thickness"
   param skin = 0.6 mm in 0.4..1 mm "Skin over the magnets"
-  // why: room for discs up to 6.1 x 2.1 mm in slots that print a little small
-  let mag_w = mag_d + 0.4 mm
-  let mag_h = mag_t + 0.3 mm
-  let mag_pitch = 7.5 mm
+  param play = 0.2 mm in 0.1..0.3 mm "Room around a magnet carrier"
+  // why: takes discs up to 6.1 mm across, and leaves a wall of two printed lines round them
+  let pocket_d = mag_d + 0.2 mm
+  let wall = 0.8 mm
+  let half = pocket_d / 2 + wall
+  let mag_pitch = 7 mm
+  // why: the skin over a slot prints as a bridge and can sag, more so over a wide slot
+  // The ring under each pocket of a carrier, on the side away from the skin. It keeps the magnet from falling through
+  param lip_t = 0.4 mm in 0.4..0.6 mm "Lip under the magnets"
+  let lip_hole = pocket_d - 1.6 mm
+  let slim_h = mag_t + lip_t + 0.4 mm
+  let wide_h = mag_t + lip_t + 0.6 mm
   // why: far from the pivot, and in line with it, so neither magnet meets the other's partner as the lid swings
   // why: 1 mm above the lid's magnets, so the closed lid is drawn up against the frame and doesn't sag or rattle
-  let hold_x = 58 mm
+  let hold_x = 57 mm
   let hold_x2 = hold_x - mag_pitch
-  let hold_z = -11.5 mm
+  let hold_z = -10.9 mm
   // why: 1 mm past the lid's magnets at 90 degrees, so the open lid is drawn against its stop
-  let park_r = 20.3 mm
+  let park_r = 20.4 mm
   let park_x = pivot_x - 1 mm
   let park_z = pivot_z - park_r
   let park_z2 = park_z - mag_pitch
-  sketch hold_plan on xz(-rim_y - skin) {
-    pocket = slot(from: [hold_x, hold_z], to: [tip_l / 2 - 6 mm, hold_z], width: mag_w)
-    room = rect(30 mm, 12 mm, center: [tip_l / 2 + 15.5 mm, hold_z])
-    s = pocket & room
+  // Carrier 2 is wider than slot 1, so the two can't be swapped
+  let extra = 0.8 mm
+  // why: carriers 1 and 2 get a taller, longer end, with room for a number and a mark sign
+  let rise = 1.4 mm
+  let tail = 4.2 mm
+  // One corner of each carrier is round
+  let key_r = 2.5 mm
+  let tip_end = tip_l / 2 + 1 mm
+  let iron_end = -iron_l / 2 - 1 mm
+  // why: one round corner on each slot stops a carrier that is upside down
+  sketch slot_2_plan on xz(-rim_y - skin) { slot_2 = rect(hold_x + half + tail + play - tip_end + 2 mm, 2 * half + extra + rise + 2 * play, center: [(hold_x + half + tail + play + tip_end - 2 mm) / 2, hold_z + (extra + rise) / 2], corner: [0, 0.8 mm, key_r + play, 0]) }
+  slot_2 = cut(slot_2_plan, depth: slim_h)
+  sketch slot_4_plan on xz(-rim_y - skin) { slot_4 = rect(iron_end + 2 mm - park_x + half + play, 2 * half + mag_pitch + 2 * play, center: [(iron_end + 2 mm + park_x - half - play) / 2, (park_z + park_z2) / 2], corner: [half + play, 0, 0, 0.8 mm]) }
+  slot_4 = cut(slot_4_plan, depth: wide_h)
+  // why: a rib on each carrier pops up into a window near the slot's mouth. The narrow strip in front of the window bends to let it by, and then keeps the carrier in
+  let strip = 1 mm
+  let window_w = 1.3 mm
+  let rib_t = 0.5 mm
+  // why: lower on carriers 1 and 2, whose shorter strips are stiffer
+  let rib_slim = 0.35 mm
+  sketch window_plan on xz(-rim_y) {
+    window_2 = rect(window_w, 7.6 mm, center: [tip_end + strip + window_w / 2, hold_z + (extra + rise) / 2])
+    window_4 = rect(window_w, 11.4 mm, center: [iron_end - strip - window_w / 2, (park_z + park_z2) / 2])
+    w = window_2 + window_4
   }
-  hold_slot = cut(hold_plan, depth: mag_h)
-  sketch park_plan on xz(-rim_y - skin) {
-    pocket = slot(from: [park_x, park_z], to: [6 mm - iron_l / 2, park_z], width: mag_w)
-    pocket2 = slot(from: [park_x, park_z2], to: [6 mm - iron_l / 2, park_z2], width: mag_w)
-    room = rect(30 mm, 30 mm, center: [-iron_l / 2 - 15.5 mm, park_z])
-    s = (pocket + pocket2) & room
+  windows = cut(window_plan, depth: skin + 0.1 mm)
+  // Numbers beside the slots. Each matches the number on its carrier
+  sketch number_plan on xz(-rim_y) {
+    a = text("2", height: 4 mm, font: bold, at: [hold_x - mag_pitch / 2, -20 mm], align: center)
+    b = text("4", height: 4 mm, font: bold, at: [-63 mm, -48 mm], align: center)
   }
-  park_slots = cut(park_plan, depth: mag_h)
-  // why: each magnet has to be pushed over its own ridge, so it's meant to stay in, and apart from its neighbor, even if its glue lets go
-  let ridge = 0.5 mm
-  sketch hold_ridge_plan on xy(hold_z - 3 mm) { r = polygon([[hold_x - mag_w / 2 - 0.9 mm, rim_y + skin + mag_h + 0.2 mm], [hold_x - mag_w / 2 - 0.9 mm, rim_y + skin + mag_h], [hold_x - mag_w / 2 - 0.3 mm, rim_y + skin + mag_h - ridge], [hold_x - mag_w / 2 - 0.1 mm, rim_y + skin + mag_h - ridge], [hold_x - mag_w / 2, rim_y + skin + mag_h + 0.2 mm]]) }
-  hold_ridge = extrude(hold_ridge_plan, 6 mm)
-  sketch hold_ridge2_plan on xy(hold_z - 3 mm) { r = polygon([[hold_x2 - mag_w / 2 - 0.9 mm, rim_y + skin + mag_h + 0.2 mm], [hold_x2 - mag_w / 2 - 0.9 mm, rim_y + skin + mag_h], [hold_x2 - mag_w / 2 - 0.3 mm, rim_y + skin + mag_h - ridge], [hold_x2 - mag_w / 2 - 0.1 mm, rim_y + skin + mag_h - ridge], [hold_x2 - mag_w / 2, rim_y + skin + mag_h + 0.2 mm]]) }
-  hold_ridge2 = extrude(hold_ridge2_plan, 6 mm)
-  sketch park_ridge_plan on xy(park_z - 3 mm) { r = polygon([[park_x + mag_w / 2 + 0.9 mm, rim_y + skin + mag_h + 0.2 mm], [park_x + mag_w / 2 + 0.9 mm, rim_y + skin + mag_h], [park_x + mag_w / 2 + 0.3 mm, rim_y + skin + mag_h - ridge], [park_x + mag_w / 2 + 0.1 mm, rim_y + skin + mag_h - ridge], [park_x + mag_w / 2, rim_y + skin + mag_h + 0.2 mm]]) }
-  park_ridge = extrude(park_ridge_plan, 6 mm)
-  sketch park_ridge2_plan on xy(park_z2 - 3 mm) { r = polygon([[park_x + mag_w / 2 + 0.9 mm, rim_y + skin + mag_h + 0.2 mm], [park_x + mag_w / 2 + 0.9 mm, rim_y + skin + mag_h], [park_x + mag_w / 2 + 0.3 mm, rim_y + skin + mag_h - ridge], [park_x + mag_w / 2 + 0.1 mm, rim_y + skin + mag_h - ridge], [park_x + mag_w / 2, rim_y + skin + mag_h + 0.2 mm]]) }
-  park_ridge2 = extrude(park_ridge2_plan, 6 mm)
-  // Marks the pole that faces you at each pair of magnets
-  sketch pole_plan on xz(-rim_y) {
-    a = text("N", height: 4 mm, font: bold, at: [hold_x - mag_pitch / 2, -20 mm], align: center)
-    b = text("N", height: 4 mm, font: bold, at: [-63 mm, -48 mm], align: center)
-  }
-  poles = cut(pole_plan, depth: 0.4 mm)
+  numbers = cut(number_plan, depth: 0.4 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame hold_magnet = place(origin: [hold_x, rim_y + skin, hold_z], z: [0, -1, 0], x: [1, 0, 0])
   frame hold_magnet2 = place(origin: [hold_x2, rim_y + skin, hold_z], z: [0, -1, 0], x: [1, 0, 0])
   frame park_magnet = place(origin: [park_x, rim_y + skin, park_z], z: [0, -1, 0], x: [1, 0, 0])

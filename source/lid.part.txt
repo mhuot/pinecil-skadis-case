@@ -27,8 +27,8 @@ part "Lid" {
   sketch plate_plan on xz(-back_y) { outline = rect(edge_front - left_x, h + top_z, center: [(edge_front + left_x) / 2, (top_z - h) / 2], corner: [6 mm, 1.5 mm, 5 mm, top_z - pz]) }
   plate = extrude(plate_plan, thick)
   // Right edge that slides in under the frame
-  sketch edge_plan on xy(top_z - 6 mm) { edge = polygon([[edge_front - 1 mm, back_y], [edge_back, back_y], [edge_front, front_y], [edge_front - 1 mm, front_y]]) }
-  tucked_edge = extrude(edge_plan, h + top_z - 6 mm, down: true)
+  sketch edge_plan on xy(top_z - 3.7 mm) { edge = polygon([[edge_front - 1 mm, back_y], [edge_back, back_y], [edge_front, front_y], [edge_front - 1 mm, front_y]]) }
+  tucked_edge = extrude(edge_plan, h + top_z - 3.7 mm, down: true)
   // Follows the tray's rounded corner, so no point sticks out there
   sketch corner_plan on xz(-front_y) { c = rect(base.case_w + 20 mm, h + 20 mm, center: [(base.case_right + base.case_left) / 2 - 10 mm, 10 mm - h / 2], corner: 8 mm) }
   corner = cut(corner_plan, outside: true)
@@ -49,51 +49,48 @@ part "Lid" {
   frame screw_drill = place(origin: [px, front_y, pz], z: [0, -1, 0], x: [1, 0, 0])
   bore = hole(screw_drill, at: [0, 0], d: 3.4 mm, counterbore_d: 6.2 mm, counterbore_depth: sink)
 
-  // Magnets slide in from the right and top edges, two at each, behind a thin skin that faces the tray
+  // Two magnet carriers slide in, one from the right edge and one from the top edge, behind a thin skin that faces the tray
   let skin = base.skin
-  let mag_w = base.mag_w
-  let mag_h = base.mag_h
-  let floor_y = back_y - skin - mag_h
+  let play = base.play
+  let half = base.half
   let hold_x = base.hold_x
   let hold_x2 = base.hold_x2
   let hold_z = base.hold_z - 1 mm
   let park_x = px + base.park_r
   let park_x2 = park_x + base.mag_pitch
   let park_z = pz
-  sketch hold_plan on xz(-floor_y) { pocket = slot(from: [hold_x2, hold_z], to: [80 mm, hold_z], width: mag_w) }
-  hold_slot = cut(hold_plan, depth: mag_h)
-  sketch park_plan on xz(-floor_y) {
-    pocket = slot(from: [park_x, park_z], to: [park_x, 20 mm], width: mag_w)
-    pocket2 = slot(from: [park_x2, park_z], to: [park_x2, 20 mm], width: mag_w)
-    s = pocket + pocket2
+  // The carriers' face toward the tray, and the far floor of each slot
+  let mag_y = back_y - skin
+  let floor_1 = mag_y - base.slim_h
+  let floor_3 = mag_y - base.wide_h
+  // why: one round corner on each slot stops a carrier that is upside down
+  sketch slot_1_plan on xz(-floor_1) { slot_1 = rect(75 mm - hold_x2 + half + base.tail + play, 2 * half + base.rise + 2 * play, center: [(75 mm + hold_x2 - half - base.tail - play) / 2, hold_z + base.rise / 2], corner: [base.key_r + play, 0, 0, 0.8 mm]) }
+  slot_1 = cut(slot_1_plan, depth: base.slim_h)
+  sketch slot_3_plan on xz(-floor_3) { slot_3 = rect(2 * half + base.mag_pitch + 2 * play, 10 mm - park_z + half + play, center: [(park_x + park_x2) / 2, (10 mm + park_z - half - play) / 2], corner: [0.8 mm, half + play, 0, 0]) }
+  slot_3 = cut(slot_3_plan, depth: base.wide_h)
+  // Windows near the mouths. Each carrier's rib pops into one, and then keeps the carrier in
+  sketch window_plan on xz(-mag_y) {
+    window_1 = rect(base.window_w, 7.6 mm, center: [edge_back - base.strip - base.window_w / 2, hold_z + base.rise / 2])
+    window_3 = rect(11.4 mm, base.window_w, center: [(park_x + park_x2) / 2, top_z - base.strip - base.window_w / 2])
+    w = window_1 + window_3
   }
-  park_slots = cut(park_plan, depth: mag_h)
-  // why: each magnet has to be pushed over its own ridge, so it's meant to stay in, and apart from its neighbor, even if its glue lets go
-  let ridge = 0.5 mm
-  sketch hold_ridge_plan on xy(hold_z - 3 mm) { r = polygon([[hold_x + mag_w / 2, floor_y - 0.2 mm], [hold_x + mag_w / 2 + 0.1 mm, floor_y + ridge], [hold_x + mag_w / 2 + 0.3 mm, floor_y + ridge], [hold_x + mag_w / 2 + 0.8 mm, floor_y], [hold_x + mag_w / 2 + 0.8 mm, floor_y - 0.2 mm]]) }
-  hold_ridge = extrude(hold_ridge_plan, 6 mm)
-  sketch hold_ridge2_plan on xy(hold_z - 3 mm) { r = polygon([[hold_x2 + mag_w / 2, floor_y - 0.2 mm], [hold_x2 + mag_w / 2 + 0.1 mm, floor_y + ridge], [hold_x2 + mag_w / 2 + 0.3 mm, floor_y + ridge], [hold_x2 + mag_w / 2 + 0.8 mm, floor_y], [hold_x2 + mag_w / 2 + 0.8 mm, floor_y - 0.2 mm]]) }
-  hold_ridge2 = extrude(hold_ridge2_plan, 6 mm)
-  sketch park_ridge_plan on yz(park_x - 3 mm) { r = polygon([[floor_y - 0.2 mm, park_z + mag_w / 2], [floor_y + ridge, park_z + mag_w / 2 + 0.1 mm], [floor_y + ridge, park_z + mag_w / 2 + 0.3 mm], [floor_y, park_z + mag_w / 2 + 0.9 mm], [floor_y - 0.2 mm, park_z + mag_w / 2 + 0.9 mm]]) }
-  park_ridge = extrude(park_ridge_plan, 6 mm)
-  sketch park_ridge2_plan on yz(park_x2 - 3 mm) { r = polygon([[floor_y - 0.2 mm, park_z + mag_w / 2], [floor_y + ridge, park_z + mag_w / 2 + 0.1 mm], [floor_y + ridge, park_z + mag_w / 2 + 0.3 mm], [floor_y, park_z + mag_w / 2 + 0.9 mm], [floor_y - 0.2 mm, park_z + mag_w / 2 + 0.9 mm]]) }
-  park_ridge2 = extrude(park_ridge2_plan, 6 mm)
-  // Marks the pole that faces you when you look at the back of the lid
-  sketch pole_plan on xz(-back_y) {
-    a = mirror(text("S", height: 4 mm, font: bold, at: [base.mag_pitch / 2 - hold_x, -21 mm], align: center), across: y)
-    b = mirror(text("S", height: 4 mm, font: bold, at: [29 mm, -13 mm], align: center), across: y)
+  windows = cut(window_plan, depth: skin + 0.1 mm)
+  // Numbers beside the slots, read from the back of the lid. Each matches the number on its carrier
+  sketch number_plan on xz(-back_y) {
+    a = mirror(text("1", height: 4 mm, font: bold, at: [base.mag_pitch / 2 - hold_x, -21 mm], align: center), across: y)
+    b = mirror(text("3", height: 4 mm, font: bold, at: [28 mm, -13 mm], align: center), across: y)
   }
-  poles = cut(pole_plan, from: -0.4 mm, depth: 0.8 mm)
-  frame hold_magnet = place(origin: [hold_x, floor_y + mag_h - base.mag_t, hold_z], z: [0, -1, 0], x: [1, 0, 0])
-  frame hold_magnet2 = place(origin: [hold_x2, floor_y + mag_h - base.mag_t, hold_z], z: [0, -1, 0], x: [1, 0, 0])
-  frame park_magnet = place(origin: [park_x, floor_y + mag_h - base.mag_t, park_z], z: [0, -1, 0], x: [1, 0, 0])
-  frame park_magnet2 = place(origin: [park_x2, floor_y + mag_h - base.mag_t, park_z], z: [0, -1, 0], x: [1, 0, 0])
+  numbers = cut(number_plan, from: -0.4 mm, depth: 0.8 mm)
+  frame hold_magnet = place(origin: [hold_x, mag_y - base.mag_t, hold_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame hold_magnet2 = place(origin: [hold_x2, mag_y - base.mag_t, hold_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame park_magnet = place(origin: [park_x, mag_y - base.mag_t, park_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame park_magnet2 = place(origin: [park_x2, mag_y - base.mag_t, park_z], z: [0, -1, 0], x: [1, 0, 0])
 
   // Four buttons, one in each corner of the face, let the case rest level on its front. The one over the pivot hides the screw
   let foot_x = edge_front - (px - left_x)
   let foot_top = pz
   let foot_low = -h - pz + top_z
-  param foot_deep = 1.2 mm in 1..1.3 mm "Button hole depth"
+  param foot_deep = 1.1 mm in 1..1.3 mm "Button hole depth"
   // why: shallow, so 0.8 mm of plastic stays between the top right hole and the magnets behind it
   sketch foot_plan on xz(-front_y) {
     three = circle(d: 5 mm, center: [foot_x, foot_top]) + circle(d: 5 mm, center: [foot_x, foot_low]) + circle(d: 5 mm, center: [px, foot_low])
@@ -108,7 +105,7 @@ part "Lid" {
   sketch name_plan on xz(-front_y) { name = text("Pinecil", height: name_h, font: bold, at: [20 mm, -h / 2 - name_h / 2], align: center) }
   name = cut(name_plan, depth: engrave)
   // Pocket for the logo, filled level with the face in the second color
-  logo = cut(import: "logo.step")
+  logo = cut(import: "logo.step", origin: [0, 0.4 mm, 0])
   frame name_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(plate.end, at: [0, 0])
   frame pivot = place(origin: [px, base.rim_y, pz], z: [0, 1, 0], x: [1, 0, 0])

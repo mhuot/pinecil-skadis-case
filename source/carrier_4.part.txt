@@ -1,0 +1,42 @@
+partdown 3
+part "Magnet carrier 4, tray open" {
+  use base = part("base.part")
+  material "PETG"
+  color "#f3f3ef"
+  made by print(walls: 2, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  let t = base.mag_t
+  let lip_t = base.lip_t
+  let left = base.park_x - base.half
+  let top = base.park_z + base.half
+  let low = base.park_z2 - base.half
+  let mid = (top + low) / 2
+  let end = base.iron_end
+  // The number side faces the thin skin. The other side has the lips
+  let face = base.rim_y + base.skin
+  let front = face
+  // Flat frame. Its one round corner fits the slot only the right way up, and it's too long for slot 3
+  sketch plan on xz(-front) { frame_4 = rect(end - left, top - low, center: [(end + left) / 2, mid], corner: [base.half, 0, 0, 1 mm]) }
+  body = extrude(plan, t + lip_t, down: true)
+  // Pockets for two magnets, open on the number side
+  sketch pocket_plan on xz(-face) { p = circle(d: base.pocket_d, center: [base.park_x, base.park_z]) + circle(d: base.pocket_d, center: [base.park_x, base.park_z2]) }
+  pockets = cut(pocket_plan, depth: t)
+  // why: leaves a lip under each magnet, and a hole to push a wrong one back out
+  sketch hole_plan on xz(-front) { h = circle(d: base.lip_hole, center: [base.park_x, base.park_z]) + circle(d: base.lip_hole, center: [base.park_x, base.park_z2]) }
+  push_holes = cut(hole_plan)
+  // Rib that pops into the window near the slot's mouth
+  sketch rib_plan on xy(mid - 4 mm) { r = polygon([[end - 1.15 mm, face + 0.2 mm], [end - 1.15 mm, face - base.rib_t], [end - 1.55 mm, face - base.rib_t], [end - 2.15 mm, face], [end - 2.15 mm, face + 0.2 mm]]) }
+  rib = extrude(rib_plan, 8 mm)
+  // The number matches the slot. The sign shows what you see when a magnet lies right: a ring with a dot for the pen mark up
+  sketch sign_plan on xz(-face) {
+    number = text("4", height: 4.4 mm, font: bold, at: [end - 5.6 mm, mid + 0.9 mm], align: center)
+    sign = circle(d: 3.4 mm, center: [end - 5.6 mm, mid - 2.6 mm]) - circle(d: 2.2 mm, center: [end - 5.6 mm, mid - 2.6 mm]) + circle(d: 1.2 mm, center: [end - 5.6 mm, mid - 2.6 mm])
+    s = number + sign
+  }
+  signs = cut(sign_plan, depth: 0.4 mm)
+  color signs.floor "#3a3a3a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Prints with the lips on the bed
+  frame print_bed = place(body.end, at: [0, 0])
+}

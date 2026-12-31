@@ -1,0 +1,46 @@
+partdown 3
+part "Magnet carrier 1, lid shut" {
+  use base = part("base.part")
+  use lid = part("lid.part")
+  material "PETG"
+  color "#f3f3ef"
+  made by print(walls: 2, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  let t = base.mag_t
+  let lip_t = base.lip_t
+  let top = lid.hold_z + base.half + base.rise
+  let low = lid.hold_z - base.half
+  let mid = (top + low) / 2
+  let inner = lid.hold_x2 - base.half - base.tail
+  let end = lid.edge_back
+  // The number side faces the thin skin. The other side has the lips
+  let face = lid.mag_y
+  let front = face - t - lip_t
+  // Flat frame. Its one round corner fits the slot only the right way up
+  sketch plan on xz(-front) { frame_1 = rect(70 mm - inner, top - low, center: [(70 mm + inner) / 2, mid], corner: [base.key_r, 0, 0, 1 mm]) }
+  body = extrude(plan, t + lip_t, down: true)
+  // The end is the plug. It leans like the lid's edge, so it closes the slot flush
+  sketch lean_plan on xy(top + 1 mm) { lean = polygon([[lid.edge_back, lid.back_y], [lid.edge_front, lid.front_y], [80 mm, lid.front_y], [80 mm, lid.back_y]]) }
+  plug = cut(lean_plan, depth: top - low + 2 mm)
+  // Pockets for two magnets, open on the number side
+  sketch pocket_plan on xz(-face + t) { p = circle(d: base.pocket_d, center: [lid.hold_x, lid.hold_z]) + circle(d: base.pocket_d, center: [lid.hold_x2, lid.hold_z]) }
+  pockets = cut(pocket_plan, depth: t + 1 mm)
+  // why: leaves a lip under each magnet, and a hole to push a wrong one back out
+  sketch hole_plan on xz(-front) { h = circle(d: base.lip_hole, center: [lid.hold_x, lid.hold_z]) + circle(d: base.lip_hole, center: [lid.hold_x2, lid.hold_z]) }
+  push_holes = cut(hole_plan)
+  // Rib that pops into the window near the slot's mouth
+  sketch rib_plan on xy(mid - 1.6 mm) { r = polygon([[end - 1.15 mm, face - 0.2 mm], [end - 1.15 mm, face + base.rib_slim], [end - 1.55 mm, face + base.rib_slim], [end - 2.15 mm, face], [end - 2.15 mm, face - 0.2 mm]]) }
+  rib = extrude(rib_plan, 3.2 mm)
+  // The number matches the slot. The sign shows what you see when a magnet lies right: a ring for the plain side up
+  sketch sign_plan on xz(-face + 0.4 mm) {
+    number = mirror(text("1", height: 3.6 mm, font: bold, at: [-inner - 2.6 mm, top - 4.3 mm], align: center), across: y)
+    sign = circle(d: 3.4 mm, center: [inner + 2.5 mm, low + 2.4 mm]) - circle(d: 2.2 mm, center: [inner + 2.5 mm, low + 2.4 mm])
+    s = number + sign
+  }
+  signs = cut(sign_plan, depth: 1 mm)
+  color signs.start "#3a3a3a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Prints with the lips on the bed
+  frame print_bed = place(body.start, at: [0, 0])
+}

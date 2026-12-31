@@ -1,0 +1,6 @@
+partdown 3
+assembly "Carrier test piece" {
+  use block = part("slot_test.part")
+  use carrier = part("carrier_2.part")
+  joint carrier_in = fixed(block.home, carrier.seat, same_way: true)
+}

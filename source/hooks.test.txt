@@ -10,10 +10,10 @@
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=d1osk213180741900;axis=z;parts=01pwn,1,0 0wlaq,1,0 2urn1,1,0 4w1e5,1,0 5rywu,8,0 8d602,1,0 a09ai,2,0 akg7d,1,0 cie9w,3,0 fqvky,1,0 ojxsz,1,1 talwn,2,1 wuqp5,1,1 xjywp,1,0 xxdce,2,0 yk7b0,1,0;ojxsz:contact=-3.8,3.8,-3.8,3.8 -3.793,15.4,-3.793,15.4 -11,0,-11,0;talwn:contact=-3.8,3.8,-1.6,1.6 -3.793,15.4,-1.549,1.6 -11,0,-11,0;wuqp5:contact=-3.8,3.8,-3.8,0 -3.793,15.4,15.3,15.4 -11,0,-11,-3.777;ojxsz:material=PETG;talwn:material=Spring steel;hook_r.board @ hook_r.board:mm1:6 @ hook_r.board=6;hook_r.thick @ hook_r.thick:mm1:4.2 @ hook_r.thick=4.2;hook_r.bore_d @ hook_r.bore_d:mm1:3.7 @ hook_r.bore_d=3.7;ojxsz:layout=10000,0,-6.1,61.2,-28.3,7.6,19.2,11;#=oof8lf",
+  "loads": "source=d3udj7n180741900;axis=z;parts=01pwn,1,0 0wlaq,1,0 2urn1,1,0 36f6t,1,0 4w1e5,1,0 5rywu,8,0 6ciho,1,0 6pf0y,1,0 8d602,1,0 a09ai,2,0 akg7d,1,0 cie9w,3,0 fqvky,1,0 jbomv,1,0 ojxsz,1,1 talwn,2,1 wuqp5,1,1 xjywp,1,0 xxdce,2,0 yk7b0,1,0;ojxsz:contact=-3.8,3.8,-3.8,3.8 -3.793,15.4,-3.793,15.4 -11,0,-11,0;talwn:contact=-3.8,3.8,-1.6,1.6 -3.793,15.4,-1.549,1.6 -11,0,-11,0;wuqp5:contact=-3.8,3.8,-3.8,0 -3.793,15.4,15.3,15.4 -11,0,-11,-3.777;ojxsz:material=PETG;talwn:material=Spring steel;hook_r.board @ hook_r.board:mm1:6 @ hook_r.board=6;hook_r.thick @ hook_r.thick:mm1:4.2 @ hook_r.thick=4.2;hook_r.bore_d @ hook_r.bore_d:mm1:3.7 @ hook_r.bore_d=3.7;ojxsz:layout=10000,0,-6.3,61.2,-28.3,7.6,19.2,11;#=8v0uu1",
   "touches": "0=1;0:ojxsz=1;0:talwn=1;1=1;1:ojxsz=1",
   "strength": "formed=",
-  "answer": "source=d1osk213180741900;axis=z;solid=3321836180;strength=2823391069;up=[0,0,1];asked=1369358106;seconds=6"
+  "answer": "source=d3udj7n180741900;axis=z;solid=3321836180;strength=2823391069;up=[0,0,1];asked=1369358106;seconds=6"
  },
  "partBox": [
   [-3.8,-3.8,-11],

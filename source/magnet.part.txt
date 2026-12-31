@@ -12,5 +12,9 @@ part "Disc magnet" {
   sketch plan on xy { disc = circle(d: d) }
   disc = extrude(plan, t, down: true)
   edge = chamfer(edges(disc.start, disc.sides) + edges(disc.end, disc.sides), 0.2 mm)
+  // The pen mark on the north face, in color only
+  sketch mark_plan on xy { mark = circle(d: 2.4 mm) }
+  pen_mark = cut(mark_plan, depth: 0.02 mm)
+  color pen_mark.floor "#c0392b"
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
