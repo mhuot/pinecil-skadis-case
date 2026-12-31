@@ -1,0 +1,18 @@
+partdown 3
+part "ST-B2 soldering tip" {
+  use base = part("base.part")
+  mass 8.2 g
+  color "#9a9ea3"
+  bought
+  designation "PINE64 ST-B2 short tip"
+  // rough: length is published, the diameters are from a photo
+  let l = base.tip_l
+  let c = base.tip_d / 2
+  sketch half on xz {
+    p = polygon([[0, 0], [0, 2 mm], [0.6 mm, 2.6 mm], [l * 0.36, 2.6 mm], [l * 0.36, c], [l * 0.40, c], [l * 0.44, 2.2 mm], [l * 0.54, 2.2 mm], [l * 0.54, 2.8 mm], [l * 0.88, 2.8 mm], [l * 0.90, 2.2 mm], [l * 0.94, 2.2 mm], [l, 0.4 mm], [l, 0]])
+  }
+  tip = revolve(half, axis: x)
+  color tip.side(p.edge[2]) "#eceae4"
+  color tip.side(p.edge[11]) "#4a4d52"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

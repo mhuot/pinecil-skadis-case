@@ -1,0 +1,26 @@
+partdown 3
+part "Pinecil V2 iron" {
+  use base = part("base.part")
+  mass 18 g
+  color "#2c2d30"
+  bought
+  designation "PINE64 Pinecil V2"
+  // rough: outside size is published, the details are from a photo
+  let l = base.iron_l
+  let h = base.iron_h
+  sketch body_plan on yz { s = rect(12.4 mm, h - 0.4 mm, center: [-6.4 mm, h / 2], corner: 3.4 mm) }
+  body = extrude(body_plan, l * 0.58)
+  sketch sleeve_plan on yz(l * 0.58) { s = rect(12.8 mm, h, center: [-6.4 mm, h / 2], corner: 3.6 mm) }
+  sleeve = extrude(sleeve_plan, l * 0.31)
+  sketch nose_plan on yz(l * 0.89) { s = rect(12 mm, h - 1 mm, center: [-6.4 mm, h / 2], corner: 3.4 mm) }
+  nose = extrude(nose_plan, l * 0.11)
+  nose_round = chamfer(edges(nose.end, nose.sides), 2 mm)
+  socket = hole(nose.right, at: [-6.4 mm, h / 2], d: 6 mm, depth: 30 mm)
+  sketch screen_plan on body.front { screen = rect(20 mm, 6 mm, center: [l * 0.3, h / 2], corner: 0.8 mm) }
+  screen = cut(screen_plan, depth: 0.4 mm)
+  sketch button_plan on body.front { b = repeat(circle(d: 4.4 mm), at: [[l * 0.13, h / 2], [l * 0.47, h / 2]]) }
+  buttons = extrude(button_plan, 0.2 mm)
+  color sleeve "#1fb488"
+  color screen.floor "#0b1a2a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

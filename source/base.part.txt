@@ -1,0 +1,123 @@
+partdown 3
+part "Base tray" {
+  material "PETG"
+  color "#f3f3ef"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param iron_l = 103 mm in 95..108 mm "Iron length without tip"
+  param iron_h = 16.2 mm in 12..18 mm "Iron width"
+  param tip_l = 86 mm in 70..90 mm "Soldering tip length"
+  param tip_d = 10 mm in 6..11 mm "Soldering tip collar"
+  // rough: the insert adapter has no published size, so this is a generous guess
+  param adapter_l = 110 mm in 60..118 mm "Insert adapter length"
+  param adapter_d = 12 mm in 6..14 mm "Insert adapter diameter"
+  param room = 1.2 mm in 0.6..2 mm "Room around each tool"
+  param case_w = 132 mm in 130..150 mm "Case width"
+  param grip_w = 44 mm in 24..48 mm "Finger cutout width"
+  param finger = 9 mm in 7..12 mm "Finger room around the tip"
+
+  // why: each shelf rises toward its open side, so tools lean back into the case on the wall
+  let tilt = tan(8 deg)
+  let front_y = -14.4 mm
+  // why: a raised lip in front of each tool keeps it in while the case hangs open. Lift the tool over it
+  let lip = 1.1 mm
+  let fall = 12 mm * tilt
+  let floor_y = -2.4 mm
+  let tip_floor_y = -6.7 mm
+  let tip_top = -3 mm
+  // why: fingers need room above the tip and between it and the iron. The tip rests on its two thin barrels, on either side of the cutout
+  let tip_low = tip_top - 6 mm - finger
+  // why: the iron starts below the hook recesses, which end at z = -18.3
+  let iron_top = min(-20 mm, tip_low + 1.4 mm - finger)
+  let iron_low = iron_top - iron_h - room - 0.6 mm
+  let adapter_top = iron_low - fall - 2 mm
+  let adapter_low = adapter_top - adapter_d - room - 0.8 mm
+  // why: deep enough for the adapter's wide collar, so its thin ends rest behind the lips and a finger fits under it
+  let grip_low = adapter_low - 3.2 mm
+  let case_h = 4.5 mm + fall - adapter_low
+  let hinge_z = -case_h - 6.2 mm
+
+  // The tray's outside, with soft corners
+  sketch outline_plan on xz { outline = rect(case_w, case_h, center: [0, -case_h / 2], corner: 8 mm) }
+  tray = extrude(outline_plan, -front_y)
+  // Eases the edge that lies on the pegboard
+  back_edge = chamfer(edges(tray.back, tray.sides), 0.6 mm)
+
+  // Shelf for the removed tip. Its ends stay clear of the hook recesses behind
+  sketch tip_profile on yz { row = polygon([[front_y - 1 mm, tip_top], [tip_floor_y, tip_top], [tip_floor_y, tip_low - (tip_floor_y - front_y) * tilt], [front_y + 1.6 mm, tip_low - 1.6 mm * tilt], [front_y, tip_low + lip], [front_y - 1 mm, tip_low + lip]]) }
+  tip_shelf = cut(tip_profile, depth: tip_l + 2 mm, both: true)
+  // Deeper middle, so the tip's wide collar sits well back
+  sketch collar_profile on yz { row = polygon([[front_y - 1 mm, tip_top], [floor_y, tip_top], [floor_y, tip_low - (floor_y - front_y) * tilt], [front_y + 1.6 mm, tip_low - 1.6 mm * tilt], [front_y, tip_low + lip], [front_y - 1 mm, tip_low + lip]]) }
+  tip_collar = cut(collar_profile, depth: 78 mm, both: true)
+  // Shelf for the iron without its tip
+  sketch iron_profile on yz { row = polygon([[front_y - 1 mm, iron_top], [floor_y, iron_top], [floor_y, iron_low - (floor_y - front_y) * tilt], [front_y + 0.7 mm, iron_low - 0.7 mm * tilt], [front_y, iron_low + 0.5 mm], [front_y - 1 mm, iron_low + 0.5 mm]]) }
+  iron_shelf = cut(iron_profile, depth: iron_l + 2 mm, both: true)
+  // Shelf for the heat-set insert adapter
+  sketch adapter_profile on yz { row = polygon([[front_y - 1 mm, adapter_top], [floor_y, adapter_top], [floor_y, adapter_low - (floor_y - front_y) * tilt], [front_y + 1.6 mm, adapter_low - 1.6 mm * tilt], [front_y, adapter_low + lip], [front_y - 1 mm, adapter_low + lip]]) }
+  adapter_shelf = cut(adapter_profile, depth: adapter_l + 2 mm, both: true)
+  // Wide enough for finger and thumb to pinch each tool
+  sketch thumb_plan on xz(-front_y) { channel = rect(grip_w, tip_top - 1 mm - grip_low, center: [0, (tip_top - 1 mm + grip_low) / 2], corner: 3 mm) }
+  thumb_channel = cut(thumb_plan, depth: -front_y - 4 mm)
+
+  // Hinge knuckles that also stop the lid when it hangs straight down
+  sketch knuckle_outer on yz(49 mm) {
+    eye = circle(d: 12 mm, center: [front_y, hinge_z])
+    block = polygon([[front_y, -case_h + 1 mm], [front_y, hinge_z - 6 mm], [-2.5 mm, hinge_z - 6 mm], [0, hinge_z - 3.5 mm], [0, -case_h + 1 mm]])
+    k = eye + block
+  }
+  knuckle_a = extrude(knuckle_outer, 9 mm)
+  // The screw threads into this inner knuckle
+  sketch knuckle_inner on yz(27.4 mm) {
+    eye = circle(d: 12 mm, center: [front_y, hinge_z])
+    block = polygon([[front_y, -case_h + 1 mm], [front_y, hinge_z - 6 mm], [-2.5 mm, hinge_z - 6 mm], [0, hinge_z - 3.5 mm], [0, -case_h + 1 mm]])
+    k = eye + block
+  }
+  knuckle_b = extrude(knuckle_inner, 6.8 mm)
+  // Pilot that an M3 screw cuts its own thread in
+  frame hinge_drill = place(origin: [58 mm, front_y, hinge_z], z: [1, 0, 0])
+  hinge_pilot = hole(hinge_drill, at: [0, 0], d: 2.7 mm, depth: 28.6 mm)
+  // Free fit and a sunk head in the outer knuckle
+  hinge_free = hole(hinge_drill, at: [0, 0], d: 3.4 mm, depth: 9.5 mm, counterbore_d: 6 mm, counterbore_depth: 3.2 mm)
+  left_knuckles = mirror(knuckle_a + knuckle_b, across: yz)
+  frame hinge_drill_l = place(origin: [-58 mm, front_y, hinge_z], z: [-1, 0, 0])
+  hinge_pilot_l = hole(hinge_drill_l, at: [0, 0], d: 2.7 mm, depth: 28.6 mm)
+  hinge_free_l = hole(hinge_drill_l, at: [0, 0], d: 3.4 mm, depth: 9.5 mm, counterbore_d: 6 mm, counterbore_depth: 3.2 mm)
+
+  // Bead that the latch clips over
+  sketch bead_profile on yz {
+    bead = circle(d: 3.6 mm, center: [-6 mm, 5 mm])
+    web = polygon([[-7.1 mm, -1 mm], [-7.1 mm, 5 mm], [-4.9 mm, 5 mm], [-4.9 mm, 1.6 mm], [-3.3 mm, 0], [-3.3 mm, -1 mm]])
+    b = bead + web
+  }
+  latch_bead = extrude(bead_profile, 18 mm, both: true)
+
+  // Recess where the hook lies flat, with finger room at its end
+  sketch hook_plan on xy(-6.7 mm) {
+    flat = polygon([[41 mm, 1 mm], [41 mm, -5.3 mm], [58.3 mm, -5.3 mm], [58.3 mm, -4.6 mm], [62.4 mm, -4.6 mm], [62.4 mm, 1 mm]])
+    barrel = circle(r: 4.1 mm, center: [58.3 mm, -4.6 mm])
+    r = flat + barrel
+  }
+  hook_recess = cut(hook_plan, depth: 11.6 mm)
+  hook_recess_l = mirror(hook_recess, across: yz)
+  // Screws that the hooks turn on, driven from the top edge
+  frame hook_drill = place(origin: [58.3 mm, -4.6 mm, 0], z: [0, 0, 1])
+  hook_pilot = hole(hook_drill, at: [0, 0], d: 2.7 mm, depth: 29 mm)
+  hook_free = hole(hook_drill, at: [0, 0], d: 3.4 mm, depth: 7 mm, counterbore_d: 6 mm, counterbore_depth: 3.2 mm)
+  frame hook_drill_l = place(origin: [-58.3 mm, -4.6 mm, 0], z: [0, 0, 1])
+  hook_pilot_l = hole(hook_drill_l, at: [0, 0], d: 2.7 mm, depth: 29 mm)
+  hook_free_l = hole(hook_drill_l, at: [0, 0], d: 3.4 mm, depth: 7 mm, counterbore_d: 6 mm, counterbore_depth: 3.2 mm)
+
+  frame print_bed = place(tray.back, at: [0, 0])
+  frame hinge = place(origin: [0, front_y, hinge_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame hook_r = place(origin: [58.3 mm, -4.6 mm, -7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hook_l = place(origin: [-58.3 mm, -4.6 mm, -7 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame hook_screw_r = place(origin: [58.3 mm, -4.6 mm, -3.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hook_screw_l = place(origin: [-58.3 mm, -4.6 mm, -3.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge_screw_r = place(origin: [54.8 mm, front_y, hinge_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame hinge_screw_l = place(origin: [-54.8 mm, front_y, hinge_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame iron_seat = place(origin: [-iron_l / 2, floor_y - 0.1 mm, iron_low - 0.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip_seat = place(origin: [-tip_l / 2, tip_floor_y - 2.9 mm, tip_low + 2.25 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame adapter_seat = place(origin: [-adapter_l / 2, floor_y - adapter_d / 2 - 0.1 mm, adapter_low + 3.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  check min_wall >= 0.8 mm
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Lettering" {
+  use lid = part("lid.part")
+  material "PETG"
+  color "#1f6b3a"
+  made by print(walls: 4, infill: 100, multicolor: true, piece: "lid")
+  or made by print(process: "SLS"), material "PA12"
+
+  let front_y = -17.4 mm - lid.face_wall
+  // Fills the letters in the lid level with its face, so a second color prints in the same first layers
+  sketch name_plan on xz(-front_y) { name = text("Pinecil", height: lid.name_h, font: bold, at: [20 mm, -lid.h / 2 - lid.name_h / 2], align: center) }
+  name = extrude(name_plan, lid.engrave, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

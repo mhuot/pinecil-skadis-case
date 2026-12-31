@@ -1,0 +1,17 @@
+partdown 3
+part "Heat-set insert adapter" {
+  use base = part("base.part")
+  mass 15 g
+  color "#b9824f"
+  bought
+  designation "CNC Kitchen TS100 adapter, M5"
+  // rough: no size is published, so this fills the space that the shelf allows
+  let l = base.adapter_l
+  let c = base.adapter_d / 2
+  sketch half on xz {
+    p = polygon([[0, 0], [0, 2 mm], [0.6 mm, 2.6 mm], [l * 0.32, 2.6 mm], [l * 0.32, c], [l * 0.36, c], [l * 0.4, 2.4 mm], [l * 0.5, 2.4 mm], [l * 0.5, 3 mm], [l * 0.86, 3 mm], [l * 0.86, 4 mm], [l * 0.93, 4 mm], [l * 0.93, 2.5 mm], [l, 2.5 mm], [l, 0]])
+  }
+  adapter = revolve(half, axis: x)
+  color adapter.side(p.edge[2]) "#eceae4"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,272 @@
+{
+ "title": "Build it",
+ "about": "Print nine parts and add five screws",
+ "show": "build",
+ "format": "4.163",
+ "inputs": [
+  "95 mm <= base.iron_l <= 108 mm",
+  "12 mm <= base.iron_h <= 18 mm",
+  "70 mm <= base.tip_l <= 90 mm",
+  "6 mm <= base.tip_d <= 11 mm",
+  "60 mm <= base.adapter_l <= 118 mm",
+  "6 mm <= base.adapter_d <= 14 mm",
+  "0.6 mm <= base.room <= 2 mm",
+  "4 mm <= hook.board <= 7 mm",
+  "0.6 mm <= latch.grip <= 0.8 mm",
+  "24 mm <= base.grip_w <= 48 mm",
+  "7 mm <= base.finger <= 12 mm"
+ ],
+ "before": [
+  {
+   "title": "Measure the adapter, tip and iron",
+   "note": "Do this before you print. The adapter's size is a guess, since none is published.\nThe tray has room for an adapter up to {base.adapter_l as length} long and {base.adapter_d as length} across.\nIt also fits an iron {base.iron_l as length} long and a tip {base.tip_l as length} long.\nIf yours is bigger, change that size in Base tray under Parts."
+  }
+ ],
+ "buy": [
+  {
+   "name": "{material} filament, white",
+   "parts": [
+    "base.part",
+    "lid.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, green",
+   "parts": [
+    "hook.part",
+    "latch.part",
+    "name.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, blue",
+   "parts": [
+    "pad_high.part",
+    "pad_low.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}. Or skip these and stick 3 mm foam inside the lid.",
+   "inputs": [
+    "material = TPU"
+   ]
+  }
+ ],
+ "tools": [
+  "2.5 mm hex key",
+  "Calipers"
+ ],
+ "making": [
+  {
+   "parts": [
+    "hook.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the hooks and try one",
+     "note": "Print these first. They're quick.\nPush one through a slot in your pegboard and slide it down.\nIt should drop behind the board freely, with about 1 mm to spare.\nIf it's tight or loose, change Pegboard thickness in Fold-out hook and print again.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "pad_high.part",
+    "pad_low.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the soft pads",
+     "note": "Print these in flexible filament, standing on their sides as laid out, with a brim.\nGo slowly. The leaves are about 1 mm thick.\nNo flexible filament? Stick 3 mm soft foam inside the lid over each tool instead.",
+     "do": "printer_3d"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "latch",
+  "pad_tip_r",
+  "pad_tip_l",
+  "pad_iron_r",
+  "pad_iron_l"
+ ],
+ "steps": [
+  {
+   "title": "Set the hooks in the back",
+   "note": "Lay the tray with its back up.\nPut a hook in each recess, folded flat, with its barrel at the outer end.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "+y"
+    },
+    {
+     "add": [
+      "hook_r",
+      "hook_l"
+     ],
+     "on": "base",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Drive the hook screws",
+   "note": "Drive a screw down each hole in the top edge, through the hook.\nThe screw cuts its own thread, so go slowly and keep it straight.\nStop when the head seats, then check that the hook swings.\nIf it binds, back off a quarter turn.",
+   "moves": [
+    {
+     "add": [
+      "screw_hook_r",
+      "screw_hook_l"
+     ],
+     "on": "base",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the latch to the lid",
+   "note": "The green lettering prints as part of the lid, so there's nothing to fit there.\nHold the latch between the two lugs on the lid, with its finger ridge at the front.\nDrive a screw in from the right until the head seats.\nThe latch should flip freely.",
+   "moves": [
+    {
+     "add": "lettering",
+     "on": "lid",
+     "from": "-y"
+    },
+    {
+     "add": "latch",
+     "on": "lid",
+     "from": "+z"
+    },
+    {
+     "add": "screw_latch",
+     "on": "lid",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Try each tool in its row",
+   "note": "Use a cold iron and a cold tip. A hot tip softens the plastic.\nTurn the tray over. The tip goes in the top row, the iron in the middle and the adapter at the bottom.\nSlide each in over the low lip at the front of its shelf, and let it drop behind.\nTo take one out, pinch it in the wide cutout, lift it a little and pull.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "-y"
+    },
+    {
+     "add": "tip",
+     "on": "base",
+     "from": [
+      0,
+      -1,
+      0.35
+     ]
+    },
+    {
+     "add": "iron",
+     "on": "base",
+     "from": [
+      0,
+      -1,
+      0.15
+     ]
+    },
+    {
+     "add": "adapter",
+     "on": "base",
+     "from": [
+      0,
+      -1,
+      0.35
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Push the soft pads into the lid",
+   "note": "The two with one long leaf go in the lower slots, with the long leaf toward the hinges.\nThe other two go in the upper slots, with the steeper leaf toward the latch.\nThey hold by squeeze, so no glue is needed. Pull one out to swap it.",
+   "moves": [
+    {
+     "on": "lid",
+     "up": "+y"
+    },
+    {
+     "add": [
+      "pad_tip_r",
+      "pad_tip_l"
+     ],
+     "on": "lid",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "pad_iron_r",
+      "pad_iron_l"
+     ],
+     "on": "lid",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Set the lid on the tray",
+   "note": "Flip the latch open first.\nLower the lid so its hinge blocks sit between the tray's.\nLine up the holes at both ends.",
+   "moves": [
+    {
+     "add": "lid",
+     "on": "base",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Drive the hinge screws",
+   "note": "Drive one in from each side until the head seats.\nOpen and close the lid. If it's stiff, back off each screw a quarter turn.",
+   "moves": [
+    {
+     "add": [
+      "screw_hinge_r"
+     ],
+     "on": "base",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "screw_hinge_l"
+     ],
+     "on": "base",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Hang it on the pegboard",
+   "note": "Clip the latch shut and swing both hooks straight out.\nPick two slots in one row, three slot spaces apart (120 mm).\nPush the hooks in, then slide the case down until it stops.\nTug it before you let go.\nWhen you close the lid later, hold the latch up and press the lid until it's shut. The pads push back lightly.",
+   "moves": [
+    {
+     "on": "base",
+     "wall": "+y"
+    }
+   ]
+  }
+ ]
+}

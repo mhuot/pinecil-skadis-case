@@ -1,0 +1,41 @@
+{
+ "title": "Test hooks",
+ "format": "5.163",
+ "target": 2,
+ "body": "hook_r",
+ "inputs": [
+  "hook_r.board",
+  "hook_r.thick"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dk1y1db2166136261;axis=z;parts=01pwn,1,0 2urn1,1,0 4w1e5,1,1 8d602,1,0 a09ai,2,0 akg7d,1,0 czyni,5,1 dm20w,1,0 ojxsz,1,1 wuqp5,1,1 xxdce,2,0;4w1e5:contact=-3.8,3.8,-3.8,-3.8 -3.793,15.4,-3.793,15.4 -11,0,-11,0;czyni:contact=-3.8,3.8,-2.741,2.741 -3.793,15.4,-2.75,2.75 -11,0,-11,0;ojxsz:contact=-3.8,3.8,-3.8,3.8 -3.793,15.4,-3.793,15.4 -11,0,-11,0;wuqp5:contact=-3.8,3.8,-3.8,0 -3.793,15.4,15.3,15.4 -11,0,-11,-3.777;ojxsz:material=PETG;czyni:material=304 stainless;hook_r.board @ hook_r.board:mm1:6 @ hook_r.board=6;hook_r.thick @ hook_r.thick:mm1:4.2 @ hook_r.thick=4.2;ojxsz:layout=11400,0,-5.6,58.3,-29.4,7.6,19.2,11;#=gb4w26",
+  "touches": "0=1;0:ojxsz=1;0:czyni=1;1=1;1:ojxsz=1",
+  "strength": "formed=",
+  "answer": "source=dk1y1db2166136261;axis=z;solid=111352157;strength=2823391069;up=[0,0,1];asked=3028548702;seconds=4"
+ },
+ "partBox": [
+  [-3.8,-3.8,-11],
+  [3.8,15.4,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Screw",
+   "faces": [
+    "bore hole [0,0,-1] from [-1.7,-1.7,-11] to [1.7,1.7,0] 0t7z-lpm3-314-@p5wn"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Case yanked off the board",
+   "faces": [
+    "plate flat [0,-1,0] from [-0.4,11.6,-8.02] to [3.8,11.6,-6.3] 0t7z-lpm3-100-@14cw"
+   ],
+   "force": [0,"40 N",0]
+  }
+ ]
+}

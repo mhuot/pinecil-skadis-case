@@ -1,0 +1,31 @@
+{
+ "title": "Check fits",
+ "about": "How the latch, hooks and hinges fit on a tight or loose printer",
+ "show": "model",
+ "format": "4.163",
+ "headline": "Latch flexes {squeeze as length (mm):2}",
+ "note": "It needs about 0.1 mm to click. Estimated, not printed.",
+ "look": [0.8, -0.35, 0.5],
+ "faint": ["lid", "iron", "tip", "adapter"],
+ "inputs": ["latch.material = PETG", "0.4 mm <= latch.grip <= 0.9 mm"],
+ "let": {
+  "pin": "3 mm",
+  "slack": "(latch.bore_d - pin) / 2 - proud",
+  "squeeze": "max(0.49 mm + 0.8 * (latch.grip - 0.7 mm) + 2 * proud - slack, 0 mm)",
+  "push": "50 N / 0.753 mm * squeeze * 0.65 * latch.width / 12 mm",
+  "slot_room": "5 mm - hook_r.thick - 2 * proud",
+  "turn_room": "3.4 mm - 2 * proud - pin",
+  "bite": "(pin - 2.7 mm + 2 * proud) / 2"
+ },
+ "rows": [
+  {"name": "Print error", "slider": "proud", "range": ["-0.05 mm", "0.1 mm"], "start": "0.05 mm", "step": "0.01 mm", "shownAs": "length (mm)", "note": "How far printed surfaces stand out. Loose printers sit near -0.05 mm, tight ones near 0.1 mm, and most near 0.05 mm."},
+  {"name": "Latch snap", "parts": ["latch"], "color": "green", "value": "about {push as force}", "warn": "0.1 mm - squeeze", "label": true, "note": "Rough push to click it shut or lift it open. Red means that it may not click at all. Make the Snap grip larger, or smaller if it's too stiff."},
+  {"name": "Hook in 5 mm slot", "parts": ["hook_r", "hook_l"], "color": "blue", "value": "{slot_room as length (mm):2} spare", "warn": "0.15 mm - slot_room", "label": true, "note": "Room across the pegboard slot, both sides together. If yours is tight, make the Hook thickness smaller."},
+  {"name": "Hinges and hooks turn", "parts": ["screw_hinge_r", "screw_hinge_l", "screw_hook_r", "screw_hook_l"], "color": "yellow", "value": "{turn_room as length (mm):2} loose", "warn": "0.1 mm - turn_room", "note": "Play of the moving parts on their M3 screws."},
+  {"name": "Screw thread bite", "parts": ["base"], "color": "gray", "value": "{bite as length (mm):2}", "warn": "0.08 mm - bite", "note": "How deep each screw cuts into the plastic, per side. Go slowly, and back off if it binds."},
+  {"name": "Flip the latch", "slider": "latch_pivot", "range": [0, "60 deg"], "start": 0, "shownAs": "angle"}
+ ],
+ "charts": [
+  {"name": "Latch flex by print error", "shownAs": "length (mm)", "x": "proud", "label": "Print error", "lines": [{"name": "Flex", "y": "squeeze"}, {"name": "Needed to click", "y": "0.1 mm", "dashed": true}]}
+ ]
+}

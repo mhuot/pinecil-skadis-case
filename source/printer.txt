@@ -1,0 +1,1 @@
+{"name":"Prusa MK4","bed":["250 mm","210 mm","220 mm"]}

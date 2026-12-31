@@ -1,0 +1,98 @@
+{
+ "title": "Lean on lid",
+ "format": "5.163",
+ "target": 2,
+ "body": "lid",
+ "inputs": [
+  "base.case_h",
+  "lid.wall",
+  "lid.face_wall"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d8ojvgb2166136261;axis=z;parts=01pwn,1,1 2urn1,1,1 8d602,1,1 a09ai,2,2 akg7d,2,2 czyni,5,5 dm20w,1,1 ojxsz,1,1 wuqp5,1,1 xxdce,2,2;01pwn:contact=-66,66,-55,55 -21.4,-8.4,-14.5,-8.4 -79.7,9,-63.9,-51.9;2urn1:contact=-66,66,-10.4,50.4 -21.4,-8.4,-21.4,-20.8 -79.7,9,-40.4,-25.4;8d602:contact=-66,66,-51.5,51.5 -21.4,-8.4,-15.3,-8.4 -79.7,9,-43.8,-27.6;a09ai:contact=-66,66,-33,23,-23,33 -21.4,-8.4,-18.7,-18.7,-9.7,-9.7 -79.7,9,-31.7,-31.7,-12.7,-12.7;akg7d:contact=-66,66,-62.1,43.9,-43.9,62.1 -21.4,-8.4,-8.4,-8.4,-8.4,-8.4 -79.7,9,-18,-18,-7,-7;czyni:contact=-66,66,-61,-57.8,-12.9,29.8,55.5,-55.5,-29.8,15.1,57.8,61 -21.4,-8.4,-18.1,-17.1,-17.1,-8.4,-8.4,-12.7,-11.7,-11.7,-8.4,-8.4 -79.7,9,-76.4,-76.4,-28.2,-28.2,2.3,-70.9,-70.9,-0.2,-0.2,7.7;dm20w:contact=-66,66,-6,6 -21.4,-8.4,-19,-8.4 -79.7,9,1.4,9;ojxsz:contact=-66,66,-66,66 -21.4,-8.4,-20.4,-8.4 -79.7,9,-79.7,6.8;wuqp5:contact=-66,66,-43,43 -21.4,-8.4,-14.6,-8.4 -79.7,9,-20.7,-10.8;xxdce:contact=-66,66,-33,23,-23,33 -21.4,-8.4,-18.7,-18.7,-8.4,-8.4 -79.7,9,-57.6,-57.6,-38.1,-38.1;ojxsz:material=PETG;czyni:material=304 stainless;base.case_h @ base.case_h:mm1:67.47298 @ base.case_h=67.47298;lid.wall @ lid.wall:mm1:2.2 @ lid.wall=2.2;lid.face_wall @ lid.face_wall:mm1:4 @ lid.face_wall=4;ojxsz:layout=11400,0,0,-10.2,-36.4,132,13,88.7;#=1wcfcrw",
+  "touches": "0=1;0:ojxsz=1;0:czyni=1;1=1;1:ojxsz=1;1:czyni=1;2=1;2:ojxsz=1;3=1;3:ojxsz=1;4=1;4:ojxsz=1;5=1;5:ojxsz=1;6=1;6:ojxsz=1;7=1;7:ojxsz=1",
+  "strength": "formed=",
+  "answer": "source=d8ojvgb2166136261;axis=z;solid=3054694847;strength=1470830439;up=[0,0,1];asked=809189100;seconds=11",
+  "edges": "c1a718=x 49.2~57 48.7~58 middle min:48.7 max:58;1gvzwc2=x 27.5~34.2 -34.5~34.5 near max:34.5 min:-34.5;17etexw=x -57~-49.2 -58~-48.7 middle max:-48.7 min:-58;6y3bby=x -34.2~-27.5 -34.5~34.5 near min:-34.5 max:34.5;18z7dxm=x 33~33 15.3~58 near min:15.3 max:58,y -16.9~-16.9 -19.4~-14.4 middle max:-14.4 min:-19.4,z 0~0 0~0 near min:0 min:0;1trsl12=x -33~-33 -58~-16.3 near max:-16.3 min:-58,y -16.9~-16.9 -19.4~-14.4 middle max:-14.4 min:-19.4,z 0~0 0~0 near min:0 min:0"
+ },
+ "partBox": [
+  [-66,-21.4,-79.67],
+  [66,-8.4,9]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Right screw",
+   "faces": [
+    "hinge_bores hole [-1,0,0] from [34.5,-16.1,-75.37] to [48.7,-12.7,-71.97] 0t7z-s0yb-314-9eck-@6qg9"
+   ]
+  },
+  {
+   "name": "Left screw",
+   "faces": [
+    "hinge_bores hole [-1,0,0] from [-48.7,-16.1,-75.37] to [-34.5,-12.7,-71.97] 0t7z-m3x4-314-9eck-@6qg9"
+   ]
+  },
+  {
+   "name": "Right outer stop",
+   "faces": [
+    "shell_block flat [0,0,-1] from [48.7,-19.4,-67.47] to [58,-14.4,-67.47] 0t7z-e7qj-100-46nc-ss6r-@f3fq"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["49.2 mm","57 mm"]
+   }
+  },
+  {
+   "name": "Right inner stop",
+   "faces": [
+    "shell_block flat [0,0,-1] from [-34.5,-19.4,-67.47] to [34.5,-14.4,-67.47] 0t7z-rmna-100-u4au-ss6r-@f3fq"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["27.5 mm","34.2 mm"]
+   }
+  },
+  {
+   "name": "Left outer stop",
+   "faces": [
+    "shell_block flat [0,0,-1] from [-58,-19.4,-67.47] to [-48.7,-14.4,-67.47] 0t7z-kx01-100-46nc-u4au-@f3fq"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-57 mm","-49.2 mm"]
+   }
+  },
+  {
+   "name": "Left inner stop",
+   "faces": [
+    "shell_block flat [0,0,-1] from [-34.5,-19.4,-67.47] to [34.5,-14.4,-67.47] 0t7z-rmna-100-u4au-ss6r-@f3fq"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-34.2 mm","-27.5 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Hand right",
+   "faces": [
+    "shell_block flat [0,0,1] from [15.3,-19.4,0] to [58,-14.4,0] 0t7z-e7qj-100-at7k-5e4v-@gsni"
+   ],
+   "spot": ["33 mm","-16.9 mm",0],
+   "force": [0,"-15 N",0]
+  },
+  {
+   "name": "Hand left",
+   "faces": [
+    "shell_block flat [0,0,1] from [-58,-19.4,0] to [-16.3,-14.4,0] 0t7z-kx01-100-at7k-610r-@gsni"
+   ],
+   "spot": ["-33 mm","-16.9 mm",0],
+   "force": [0,"-15 N",0]
+  }
+ ]
+}

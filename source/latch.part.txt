@@ -1,0 +1,23 @@
+partdown 3
+part "Latch" {
+  material "PETG"
+  color "#1f6b3a"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param width = 12 mm in 8..12 mm "Width"
+  param grip = 0.7 mm in 0.4..1 mm "Snap grip"
+  param bore_d = 3.3 mm in 3.2..3.5 mm "Pivot hole"
+
+  // why: the lip reaches far enough under the bead to click even on a printer that runs loose
+  // why: printed on its side, so the arch bends along the layers and not across them
+  sketch profile on yz(-width / 2) {
+    barrel = circle(r: 3.6 mm)
+    arch = polygon([[-3.6 mm, 0], [-3.6 mm, 3.2 mm], [-2.4 mm, 5.3 mm], [-2.2 mm, 8 mm], [-0.4 mm, 8 mm], [0.8 mm, 5.9 mm], [11.8 mm, 5.9 mm], [13.4 mm, 4.5 mm], [13.4 mm, 0], [12.8 mm, -1.7 mm], [13.4 mm, -3.3 mm], [11.9 mm, -3.3 mm], [11.08 mm - grip, -1.9 mm], [11.3 mm, -0.7 mm], [11.35 mm, 0], [11.35 mm, 2.6 mm], [10.4 mm, 3.55 mm], [3 mm, 3.55 mm], [2 mm, 2 mm], [0, 0]])
+    outline = barrel + round(arch, 0.5 mm)
+  }
+  clip = extrude(profile, width)
+  // Turns freely on the screw
+  bore = hole(clip.right, at: [0, 0], d: bore_d)
+  frame print_bed = place(clip.left, at: [0, 0])
+  frame pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
