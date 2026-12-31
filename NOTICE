@@ -10,4 +10,5 @@ by this project's Apache 2.0 license. It appears in the lid and logo files in
 cad/, stl/ and source/, in the whole-case STEP, in print/ (the lid, plate 1 and
 the one-color PETG plate), in docs/pine64-logo.svg and in any pictures of the lid. Commercial use of the
 logo needs Pine Store Ltd.'s permission.
-The project page's 3D model and pictures in docs/site/ show the logo too.
+The project page's 3D model and pictures in docs/site/ show the logo too, and so do
+the whole-case STEP, plate 1 and the one-color PETG plate in options/m3-screws/.

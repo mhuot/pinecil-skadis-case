@@ -206,11 +206,17 @@ part "Base tray" {
   sketch finger_plan on xy(-18.2 mm) { gap = rect(14.5 mm, 5.3 mm + 1 mm, center: [48.25 mm, -2.15 mm]) }
   finger_gap = cut(finger_plan, depth: 3 mm)
   sketch leaf_plan on xy(-18.3 mm) { leaf = rect(14 mm, 3 mm, center: [48.8 mm, -1.5 mm]) }
-  leaf = extrude(leaf_plan, 1.2 mm, down: true)
-  // why: the hook clicks past this bump, so it can't flop out when the case stands on its end or top
-  sketch bump_plan on yz(42.2 mm) { bump = polygon([[0, -18.6 mm], [0, -17.9 mm], [-0.35 mm, -17.5 mm], [-0.45 mm, -17.5 mm], [-0.85 mm, -17.95 mm], [-1.4 mm, -18.6 mm]]) }
+  leaf = extrude(leaf_plan, 1.5 mm, down: true)
+  // why: the hook clicks past this bump, so it's meant to stay folded when the case stands on its end or top. It slopes from the back face down past the hook's edge, so the hook rides up it both ways
+  sketch bump_plan on yz(42.2 mm) { bump = polygon([[0, -18.6 mm], [0, -18.4 mm], [-0.42 mm, -17.6 mm], [-0.5 mm, -17.6 mm], [-0.8 mm, -18.05 mm], [-1.3 mm, -18.6 mm]]) }
   bump = extrude(bump_plan, 3 mm)
-  finger_gap_l = mirror(finger_gap + leaf + bump, across: yz)
+  // why: the hook comes in at a slant and meets the bump's ends first, so they slope too
+  sketch bump_ends_plan on xz(1.4 mm) {
+    near = polygon([[45.3 mm, -18.4 mm], [45.3 mm, -17.4 mm], [44.2 mm, -17.4 mm], [44.2 mm, -17.6 mm]])
+    far = polygon([[42.1 mm, -18.4 mm], [42.1 mm, -17.4 mm], [43.2 mm, -17.4 mm], [43.2 mm, -17.6 mm]])
+  }
+  bump_ends = cut(bump_ends_plan, depth: 2.4 mm)
+  finger_gap_l = mirror(finger_gap + leaf + bump + bump_ends, across: yz)
   // Spring pins that the hooks turn on, pushed in from the top edge
   // why: a light 3 mm slotted pin springs from about 3.4 mm down to this hole. PETG would split round a metalwork size of hole and a stiffer pin
   param pin_hole = 3.2 mm in 3..3.4 mm "Hole that grips the hook pins"

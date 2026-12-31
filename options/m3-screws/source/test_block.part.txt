@@ -1,0 +1,38 @@
+partdown 3
+part "Screw test block" {
+  use base = part("base.part")
+  use hook = part("hook.part")
+  material "PETG"
+  color "#f3f3ef"
+  // why: same walls, infill and way up as the tray, so its holes print the same
+  made by print(walls: 4, infill: 20)
+  let pitch = 12 mm
+  let deep = 12 mm
+  // why: the tray has this much plastic between the screw's middle and its back
+  let to_bed = 4.6 mm
+  // why: as much thread as a 24 mm screw cuts in the tray
+  let bite = base.head_deep + 24 mm - base.thread_from
+  sketch plan on xz { outline = rect(5 * pitch, deep, center: [0, deep / 2], corner: 1.5 mm) }
+  block = extrude(plan, -base.rim_y)
+  back_edge = chamfer(edges(block.back, block.sides), 0.6 mm)
+  // Four sizes round the tray's own, smallest at the left, then the hook's loose one
+  hole_a = hole(block.top, at: [-2 * pitch, -to_bed], d: base.screw_pilot - 0.1 mm)
+  hole_b = hole(block.top, at: [-pitch, -to_bed], d: base.screw_pilot)
+  hole_c = hole(block.top, at: [0, -to_bed], d: base.screw_pilot + 0.1 mm)
+  hole_d = hole(block.top, at: [pitch, -to_bed], d: base.screw_pilot + 0.2 mm)
+  // The upper part is loose, as in the tray
+  loose_a = hole(block.top, at: [-2 * pitch, -to_bed], d: 3.4 mm, depth: deep - bite)
+  loose_b = hole(block.top, at: [-pitch, -to_bed], d: 3.4 mm, depth: deep - bite)
+  loose_c = hole(block.top, at: [0, -to_bed], d: 3.4 mm, depth: deep - bite)
+  loose_d = hole(block.top, at: [pitch, -to_bed], d: 3.4 mm, depth: deep - bite)
+  hole_hook = hole(block.top, at: [2 * pitch, -to_bed], d: hook.bore_d)
+  sketch label_plan on block.front {
+    a = text("2.6", height: 4 mm, font: bold, at: [-2 * pitch, 4 mm], align: center)
+    b = text("2.7", height: 4 mm, font: bold, at: [-pitch, 4 mm], align: center)
+    c = text("2.8", height: 4 mm, font: bold, at: [0, 4 mm], align: center)
+    d = text("2.9", height: 4 mm, font: bold, at: [pitch, 4 mm], align: center)
+    e = text("HOOK", height: 2.4 mm, font: bold, at: [2 * pitch, 4.8 mm], align: center)
+  }
+  labels = cut(label_plan, depth: 0.5 mm)
+  frame print_bed = place(block.back, at: [0, 0])
+}
