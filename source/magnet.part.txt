@@ -1,0 +1,16 @@
+partdown 3
+part "Disc magnet" {
+  use base = part("base.part")
+  material "N35 neodymium" (density: 7500 kg/m3)
+  color "#c3c7cb"
+  bought
+  designation "N35 disc {d:mm} x {t:mm}"
+  // rough: sized for N35, the weakest common grade, since the grade isn't known
+  let d = base.mag_d
+  let t = base.mag_t
+  // The north face is at the seat, so all eight go in with north toward the front of the case
+  sketch plan on xy { disc = circle(d: d) }
+  disc = extrude(plan, t, down: true)
+  edge = chamfer(edges(disc.start, disc.sides) + edges(disc.end, disc.sides), 0.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

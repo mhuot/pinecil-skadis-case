@@ -6,103 +6,111 @@ part "Lid" {
   made by print(walls: 4, infill: 100, multicolor: true, piece: "lid")
   or made by print(process: "SLS"), material "PA12"
 
-  param wall = 2.2 mm in 1.6..2.6 mm "Side wall thickness"
-  param face_wall = 4 mm in 2.4..5 mm "Front thickness"
   param name_h = 13 mm in 8..15 mm "Lettering height"
   param engrave = 0.6 mm in 0.4..1 mm "Lettering depth"
-  let front_y = -17.4 mm - face_wall
-  let seam_y = base.front_y
-  let inner_y = -17.4 mm
-  let w = base.case_w
+  let front_y = base.face_y
+  // why: 0.3 mm clear of the tray's rim, so the lid swings without scraping
+  let back_y = base.rim_y - 0.3 mm
+  let thick = back_y - front_y
+  let g = base.gap
   let h = base.case_h
-  let hinge_z = base.hinge_z
+  let px = base.pivot_x
+  let pz = base.pivot_z
+  let top_z = -base.frame_w - g
+  let left_x = px - (top_z - pz)
+  let edge_front = base.edge_front - g
+  let edge_back = base.edge_back - g
+  // why: puts the button head 0.25 mm below the face, so the case lies flat on its front, with more plastic under the head than a tall head would leave
+  let sink = 1.9 mm
 
-  // The lid's outside matches the tray
-  sketch outline_plan on xz(-seam_y) { outline = rect(w, h, center: [0, -h / 2], corner: 8 mm) }
-  shell_block = extrude(outline_plan, seam_y - front_y)
-  // Bevel that prints cleanly face down
-  front_bevel = chamfer(edges(shell_block.front, shell_block.sides), 2 mm)
-  // One open space above the tools
-  sketch cavity_plan on xz(-inner_y) { cavity = rect(w - 2 * wall - 1 mm, h - wall - 3.4 mm, center: [0, -(h + wall - 3.4 mm) / 2], corner: 6 mm) }
-  cavity = cut(cavity_plan, depth: seam_y - inner_y + 1 mm)
-  // Heights of the ribs and pads, level with the walls between the tray's rows
-  let pad_high_z = (base.tip_low + base.iron_top) / 2 - 0.4 mm
-  let pad_low_z = base.adapter_top + 1.6 mm
-  let pad_x = 28 mm
-  // Ribs that rest on the tray walls, so the lid can take a load and tools stay in their rows
-  sketch rib_plan on xz(-inner_y + 1 mm) {
-    upper = rect(28 mm, 1.8 mm, center: [48.5 mm, pad_high_z])
-    lower = rect(28 mm, 1.8 mm, center: [48.5 mm, pad_low_z])
-    right = upper + lower
-    ribs = right + mirror(right, across: y)
-  }
-  ribs = extrude(rib_plan, seam_y - inner_y + 0.6 mm, down: true)
+  // Flat lid. Its top left corner is round about the pivot, so it turns in place
+  sketch plate_plan on xz(-back_y) { outline = rect(edge_front - left_x, h + top_z, center: [(edge_front + left_x) / 2, (top_z - h) / 2], corner: [6 mm, 1.5 mm, 5 mm, top_z - pz]) }
+  plate = extrude(plate_plan, thick)
+  // Right edge that slides in under the frame
+  sketch edge_plan on xy(top_z - 6 mm) { edge = polygon([[edge_front - 1 mm, back_y], [edge_back, back_y], [edge_front, front_y], [edge_front - 1 mm, front_y]]) }
+  tucked_edge = extrude(edge_plan, h + top_z - 6 mm, down: true)
+  // Follows the tray's rounded corner, so no point sticks out there
+  sketch corner_plan on xz(-front_y) { c = rect(base.case_w + 20 mm, h + 20 mm, center: [(base.case_right + base.case_left) / 2 - 10 mm, 10 mm - h / 2], corner: 8 mm) }
+  corner = cut(corner_plan, outside: true)
+  // Thumb scoop in the face. Press in it and push down to swing the lid open
+  param scoop = 1.6 mm in 1..2 mm "Thumb scoop depth"
+  sketch scoop_plan on xz(-front_y) { scoop_edge = rect(17 mm, 12 mm, center: [36 mm, -57 mm], corner: 4 mm) }
+  thumb_scoop = cut(scoop_plan, depth: scoop)
 
-  // Low blocks with a slot in each, which the soft pads push into
-  sketch socket_plan on xz(-inner_y + 1 mm) {
-    pair = rect(13.4 mm, 5.2 mm, center: [pad_x, pad_high_z]) + rect(13.4 mm, 5.2 mm, center: [pad_x, pad_low_z])
-    all = pair + mirror(pair, across: y)
-  }
-  sockets = extrude(socket_plan, 2.4 mm, down: true)
-  sketch slot_plan on xz(-inner_y - 2 mm) {
-    pair = rect(10.4 mm, 2.4 mm, center: [pad_x, pad_high_z]) + rect(10.4 mm, 2.4 mm, center: [pad_x, pad_low_z])
-    all = pair + mirror(pair, across: y)
-  }
-  // why: stops 2.5 mm short of the outside, to clear the engraved name
-  slots = cut(slot_plan, depth: 3.5 mm, from: -3.5 mm)
+  // Boss that turns in the tray's seat
+  sketch boss_plan on xz(-back_y + 0.5 mm) { boss = circle(r: 5.5 mm, center: [px, pz]) }
+  boss = extrude(boss_plan, 3.6 mm + 0.5 mm, down: true)
+  // why: carries a pull on the open lid from the screw into the plate
+  flare = chamfer(edges(boss, plate, concave), [2.85 mm, 2.2 mm], along: plate.start)
+  // Pin that runs in the tray's groove and stops the lid
+  let pin_a = -20 deg
+  sketch pin_plan on xz(-back_y + 0.5 mm) { pin = circle(r: 2.5 mm, center: [px + base.track_r * cos(pin_a), pz + base.track_r * sin(pin_a)]) }
+  pin = extrude(pin_plan, 3.5 mm + 0.5 mm, down: true)
+  frame screw_drill = place(origin: [px, front_y, pz], z: [0, -1, 0], x: [1, 0, 0])
+  bore = hole(screw_drill, at: [0, 0], d: 3.4 mm, counterbore_d: 6.2 mm, counterbore_depth: sink)
 
-  // Carries the pull of each hinge across the front, in case someone leans on the open lid
-  sketch spine_plan on xz(-inner_y + 1 mm) {
-    spine = rect(3 mm, h - 4 mm, center: [43.2 mm, -h / 2])
-    both = spine + mirror(spine, across: y)
+  // Magnets slide in from the right and top edges, two at each, behind a thin skin that faces the tray
+  let skin = base.skin
+  let mag_w = base.mag_w
+  let mag_h = base.mag_h
+  let floor_y = back_y - skin - mag_h
+  let hold_x = base.hold_x
+  let hold_x2 = base.hold_x2
+  let hold_z = base.hold_z - 1 mm
+  let park_x = px + base.park_r
+  let park_x2 = park_x + base.mag_pitch
+  let park_z = pz
+  sketch hold_plan on xz(-floor_y) { pocket = slot(from: [hold_x2, hold_z], to: [80 mm, hold_z], width: mag_w) }
+  hold_slot = cut(hold_plan, depth: mag_h)
+  sketch park_plan on xz(-floor_y) {
+    pocket = slot(from: [park_x, park_z], to: [park_x, 20 mm], width: mag_w)
+    pocket2 = slot(from: [park_x2, park_z], to: [park_x2, 20 mm], width: mag_w)
+    s = pocket + pocket2
   }
-  spines = extrude(spine_plan, 2.5 mm, down: true)
-
-  // Slope that braces the inside corner above the hinges
-  sketch brace_plan on yz { slope = polygon([[inner_y - 1 mm, -h + 1 mm], [seam_y - 0.6 mm, -h + 1 mm], [seam_y - 0.6 mm, -h + 3.4 mm], [inner_y, -h + 7.8 mm], [inner_y - 1 mm, -h + 7.8 mm]]) }
-  brace = extrude(brace_plan, 116 mm, both: true)
-
-  // Lid half of each hinge
-  sketch knuckle_plan on yz(34.5 mm) {
-    eye = circle(d: 12 mm, center: [seam_y, hinge_z])
-    block = polygon([[seam_y, -h + 1 mm], [seam_y, hinge_z - 6 mm], [front_y + 2.5 mm, hinge_z - 6 mm], [front_y, hinge_z - 3.5 mm], [front_y, -h + 3 mm], [front_y + 1 mm, -h + 3 mm]])
-    k = eye + block
+  park_slots = cut(park_plan, depth: mag_h)
+  // why: each magnet has to be pushed over its own ridge, so it's meant to stay in, and apart from its neighbor, even if its glue lets go
+  let ridge = 0.5 mm
+  sketch hold_ridge_plan on xy(hold_z - 3 mm) { r = polygon([[hold_x + mag_w / 2, floor_y - 0.2 mm], [hold_x + mag_w / 2 + 0.1 mm, floor_y + ridge], [hold_x + mag_w / 2 + 0.3 mm, floor_y + ridge], [hold_x + mag_w / 2 + 0.8 mm, floor_y], [hold_x + mag_w / 2 + 0.8 mm, floor_y - 0.2 mm]]) }
+  hold_ridge = extrude(hold_ridge_plan, 6 mm)
+  sketch hold_ridge2_plan on xy(hold_z - 3 mm) { r = polygon([[hold_x2 + mag_w / 2, floor_y - 0.2 mm], [hold_x2 + mag_w / 2 + 0.1 mm, floor_y + ridge], [hold_x2 + mag_w / 2 + 0.3 mm, floor_y + ridge], [hold_x2 + mag_w / 2 + 0.8 mm, floor_y], [hold_x2 + mag_w / 2 + 0.8 mm, floor_y - 0.2 mm]]) }
+  hold_ridge2 = extrude(hold_ridge2_plan, 6 mm)
+  sketch park_ridge_plan on yz(park_x - 3 mm) { r = polygon([[floor_y - 0.2 mm, park_z + mag_w / 2], [floor_y + ridge, park_z + mag_w / 2 + 0.1 mm], [floor_y + ridge, park_z + mag_w / 2 + 0.3 mm], [floor_y, park_z + mag_w / 2 + 0.9 mm], [floor_y - 0.2 mm, park_z + mag_w / 2 + 0.9 mm]]) }
+  park_ridge = extrude(park_ridge_plan, 6 mm)
+  sketch park_ridge2_plan on yz(park_x2 - 3 mm) { r = polygon([[floor_y - 0.2 mm, park_z + mag_w / 2], [floor_y + ridge, park_z + mag_w / 2 + 0.1 mm], [floor_y + ridge, park_z + mag_w / 2 + 0.3 mm], [floor_y, park_z + mag_w / 2 + 0.9 mm], [floor_y - 0.2 mm, park_z + mag_w / 2 + 0.9 mm]]) }
+  park_ridge2 = extrude(park_ridge2_plan, 6 mm)
+  // Marks the pole that faces you when you look at the back of the lid
+  sketch pole_plan on xz(-back_y) {
+    a = mirror(text("S", height: 4 mm, font: bold, at: [base.mag_pitch / 2 - hold_x, -21 mm], align: center), across: y)
+    b = mirror(text("S", height: 4 mm, font: bold, at: [29 mm, -13 mm], align: center), across: y)
   }
-  knuckle = extrude(knuckle_plan, 14.2 mm)
-  left_knuckle = mirror(knuckle, across: yz)
-  // Free fit for the hinge screws
-  sketch hinge_bore on yz { bore = circle(d: 3.4 mm, center: [seam_y, hinge_z]) }
-  hinge_bores = cut(hinge_bore, depth: 98 mm, both: true)
+  poles = cut(pole_plan, from: -0.4 mm, depth: 0.8 mm)
+  frame hold_magnet = place(origin: [hold_x, floor_y + mag_h - base.mag_t, hold_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame hold_magnet2 = place(origin: [hold_x2, floor_y + mag_h - base.mag_t, hold_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame park_magnet = place(origin: [park_x, floor_y + mag_h - base.mag_t, park_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame park_magnet2 = place(origin: [park_x2, floor_y + mag_h - base.mag_t, park_z], z: [0, -1, 0], x: [1, 0, 0])
 
-  // Lugs that carry and shield the latch. The head end is on the right
-  sketch lug_plan on yz(6.3 mm) {
-    foot = polygon([[front_y, -3 mm], [front_y, 6.5 mm], [front_y + 2.5 mm, 9 mm], [-13.4 mm, 9 mm], [-11.2 mm, 6.8 mm], [-11.2 mm, 1.6 mm], [-12.4 mm, 0.4 mm], [seam_y, 0.4 mm], [seam_y, -1 mm]])
+  // Four buttons, one in each corner of the face, let the case rest level on its front. The one over the pivot hides the screw
+  let foot_x = edge_front - (px - left_x)
+  let foot_top = pz
+  let foot_low = -h - pz + top_z
+  param foot_deep = 1.2 mm in 1..1.3 mm "Button hole depth"
+  // why: shallow, so 0.8 mm of plastic stays between the top right hole and the magnets behind it
+  sketch foot_plan on xz(-front_y) {
+    three = circle(d: 5 mm, center: [foot_x, foot_top]) + circle(d: 5 mm, center: [foot_x, foot_low]) + circle(d: 5 mm, center: [px, foot_low])
   }
-  lug = extrude(lug_plan, 9 mm)
-  sketch lug_plan_l on yz(-16.3 mm) {
-    foot = polygon([[front_y, -3 mm], [front_y, 6.5 mm], [front_y + 2.5 mm, 9 mm], [-13.4 mm, 9 mm], [-11.2 mm, 6.8 mm], [-11.2 mm, 1.6 mm], [-12.4 mm, 0.4 mm], [seam_y, 0.4 mm], [seam_y, -1 mm]])
-  }
-  lug_l = extrude(lug_plan_l, 10 mm)
-  frame latch_drill = place(origin: [15.3 mm, -15.4 mm, 5 mm], z: [1, 0, 0])
-  latch_pilot = hole(latch_drill, at: [0, 0], d: 2.7 mm, depth: 29.6 mm)
-  latch_free = hole(latch_drill, at: [0, 0], d: 3.4 mm, depth: 9.5 mm, counterbore_d: 6 mm, counterbore_depth: 3.2 mm)
+  foot_holes = cut(foot_plan, depth: foot_deep)
+  frame cap = place(origin: [px, front_y, pz], z: [0, -1, 0], x: [1, 0, 0])
+  frame foot_1 = place(origin: [foot_x, front_y, foot_top], z: [0, -1, 0], x: [1, 0, 0])
+  frame foot_2 = place(origin: [foot_x, front_y, foot_low], z: [0, -1, 0], x: [1, 0, 0])
+  frame foot_3 = place(origin: [px, front_y, foot_low], z: [0, -1, 0], x: [1, 0, 0])
 
-  // why: a hot tip softens PETG, so the lid says it where the tools go away
-  sketch note_plan on xz(-inner_y + 0.5 mm) { note = mirror(text("STOW TIPS COLD", height: 5.5 mm, font: bold, at: [0, 4 mm - (base.iron_top + base.iron_low) / 2 - 7 mm], align: center), across: x) }
-  note = extrude(note_plan, 1.1 mm, down: true)
   // Names the contents, in letters bold enough to print cleanly face down
   sketch name_plan on xz(-front_y) { name = text("Pinecil", height: name_h, font: bold, at: [20 mm, -h / 2 - name_h / 2], align: center) }
   name = cut(name_plan, depth: engrave)
   // Pocket for the logo, filled level with the face in the second color
   logo = cut(import: "logo.step")
   frame name_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-
-  frame pad_high_r = place(origin: [pad_x, inner_y, pad_high_z], z: [1, 0, 0], x: [0, 1, 0])
-  frame pad_high_l = place(origin: [-pad_x, inner_y, pad_high_z], z: [1, 0, 0], x: [0, 1, 0])
-  frame pad_low_r = place(origin: [pad_x, inner_y, pad_low_z], z: [1, 0, 0], x: [0, 1, 0])
-  frame pad_low_l = place(origin: [-pad_x, inner_y, pad_low_z], z: [1, 0, 0], x: [0, 1, 0])
-  frame print_bed = place(shell_block.front, at: [0, 0])
-  frame hinge = place(origin: [0, seam_y, hinge_z], z: [1, 0, 0], x: [0, 1, 0])
-  frame latch_pivot = place(origin: [0, -15.4 mm, 5 mm], z: [1, 0, 0], x: [0, 1, 0])
-  frame latch_screw = place(origin: [12.1 mm, -15.4 mm, 5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(plate.end, at: [0, 0])
+  frame pivot = place(origin: [px, base.rim_y, pz], z: [0, 1, 0], x: [1, 0, 0])
+  frame screw_seat = place(origin: [px, front_y + sink, pz], z: [0, -1, 0], x: [1, 0, 0])
 }

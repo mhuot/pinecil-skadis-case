@@ -10,7 +10,7 @@ part "Fold-out hook" {
   // why: one extra millimetre lets the tip drop behind the board without catching
   let gap = board + 1 mm
 
-  // Barrel that turns on the screw
+  // Barrel that turns on the pin
   sketch barrel_plan on xy(-11 mm) { barrel = circle(r: 3.8 mm) }
   barrel = extrude(barrel_plan, 11 mm)
   // why: the plate lies flat on the bed, so the hook is strong along its layers
@@ -25,7 +25,9 @@ part "Fold-out hook" {
     b = polygon([[4.8 mm, nose_y - 2 mm], [3.8 mm, nose_y - 1.6 mm], [3 mm, nose_y + 0.1 mm], [4.8 mm, nose_y + 0.1 mm]])
   }
   nose = cut(nose_plan)
-  bore = hole(barrel.top, at: [0, 0], d: 3.4 mm)
+  // why: a spring pin may stand 3.5 mm across where nothing squeezes it, and the hook has to turn on it freely
+  param bore_d = 3.7 mm in 3.6..3.9 mm "Pin hole in the hook"
+  bore = hole(barrel.top, at: [0, 0], d: bore_d)
   frame print_bed = place(plate.right, at: [6 mm, -4 mm])
   frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

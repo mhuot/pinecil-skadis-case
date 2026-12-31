@@ -1,0 +1,22 @@
+partdown 3
+part "Slotted spring pin" {
+  use base = part("base.part")
+  material "Spring steel" (density: 7850 kg/m3, modulus: 206 GPa, yield: 1200 MPa)
+  color "#8f949a"
+  bought
+  designation "ISO 13337 (DIN 7346) light slotted spring pin, 3 x {length:mm}"
+  // rough: drawn squeezed into its hole. Loose, it is 3.3 to 3.5 mm across
+  let length = base.pin_l
+  let d = base.pin_hole
+  let wall = 0.3 mm
+  sketch ring_plan on xy {
+    outer = circle(d: d)
+    inner = circle(d: d - 2 * wall)
+    gap = rect(3 mm, 0.8 mm, center: [1.5 mm, 0])
+    ring = outer - inner - gap
+  }
+  pin = extrude(ring_plan, length, down: true)
+  // Both ends narrow, so the pin finds its hole
+  ends = chamfer(edges(pin.start, pin.side(outer.rim)) + edges(pin.end, pin.side(outer.rim)), [0.2 mm, 0.35 mm], along: pin.end + pin.start)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,31 @@
+partdown 3
+part "Pin test block" {
+  use base = part("base.part")
+  use hook = part("hook.part")
+  material "PETG"
+  color "#f3f3ef"
+  // why: same walls, infill and way up as the tray, so its holes print the same
+  made by print(walls: 4, infill: 20)
+  let pitch = 12 mm
+  let deep = 12 mm
+  // why: the tray has this much plastic between the pin's middle and its back
+  let to_bed = 4.6 mm
+  sketch plan on xz { outline = rect(5 * pitch, deep, center: [0, deep / 2], corner: 1.5 mm) }
+  block = extrude(plan, -base.rim_y)
+  back_edge = chamfer(edges(block.back, block.sides), 0.6 mm)
+  // Four sizes round the tray's own, smallest at the left, then the hook's loose one
+  hole_a = hole(block.top, at: [-2 * pitch, -to_bed], d: base.pin_hole - 0.2 mm, countersink_d: base.pin_hole + 0.6 mm)
+  hole_b = hole(block.top, at: [-pitch, -to_bed], d: base.pin_hole - 0.1 mm, countersink_d: base.pin_hole + 0.7 mm)
+  hole_c = hole(block.top, at: [0, -to_bed], d: base.pin_hole, countersink_d: base.pin_hole + 0.8 mm)
+  hole_d = hole(block.top, at: [pitch, -to_bed], d: base.pin_hole + 0.1 mm, countersink_d: base.pin_hole + 0.9 mm)
+  hole_hook = hole(block.top, at: [2 * pitch, -to_bed], d: hook.bore_d)
+  sketch label_plan on block.front {
+    a = text("3.0", height: 4 mm, font: bold, at: [-2 * pitch, 4 mm], align: center)
+    b = text("3.1", height: 4 mm, font: bold, at: [-pitch, 4 mm], align: center)
+    c = text("3.2", height: 4 mm, font: bold, at: [0, 4 mm], align: center)
+    d = text("3.3", height: 4 mm, font: bold, at: [pitch, 4 mm], align: center)
+    e = text("HOOK", height: 2.4 mm, font: bold, at: [2 * pitch, 4.8 mm], align: center)
+  }
+  labels = cut(label_plan, depth: 0.5 mm)
+  frame print_bed = place(block.back, at: [0, 0])
+}

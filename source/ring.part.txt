@@ -1,0 +1,15 @@
+partdown 3
+part "Friction ring" {
+  material "TPU"
+  color "#3f7fd0"
+  made by print(walls: 3, infill: 100)
+
+  param leaf = 1.3 mm in 1..1.6 mm "Thickness"
+  // why: a shallow cone that the screw presses flatter. Its grip holds the open lid where it hangs
+  // rough: drawn relaxed, 0.5 mm taller than its space
+  param cone = 0.8 mm in 0.4..1.2 mm "Cone height"
+  sketch half on xz { p = polygon([[1.8 mm, 0], [2.8 mm, 0], [5.3 mm, cone], [5.3 mm, cone + leaf], [4.4 mm, cone + leaf], [1.8 mm, leaf]]) }
+  ring = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

@@ -1,6 +1,6 @@
 {
  "title": "Build it",
- "about": "Print nine parts and add five screws",
+ "about": "Print the test block first, then the case. Adds eight magnets, pins and one screw",
  "show": "build",
  "format": "4.163",
  "inputs": [
@@ -12,14 +12,31 @@
   "6 mm <= base.adapter_d <= 14 mm",
   "0.6 mm <= base.room <= 2 mm",
   "4 mm <= hook.board <= 7 mm",
-  "0.6 mm <= latch.grip <= 0.8 mm",
   "24 mm <= base.grip_w <= 48 mm",
-  "7 mm <= base.finger <= 12 mm"
+  "7 mm <= base.finger <= 12 mm",
+  "0.3 mm <= base.gap <= 0.5 mm",
+  "base.mag_d == 6 mm",
+  "base.mag_t == 2 mm",
+  "3 mm <= base.pin_hole <= 3.4 mm",
+  "base.pin_l == 24 mm"
  ],
  "before": [
   {
+   "title": "Print the pin test block",
+   "note": "Print this small block first, in the same PETG, settings and nozzle as the tray, lying on its back. It's a separate file and not part of the case.\nIt has four holes to try a pin in, marked 3.0, 3.1, 3.2 and 3.3, and one loose hole marked HOOK.\nThe tray is drawn with {base.pin_hole as length (mm)} holes. Printed holes often come out small, so the marks are the drawn sizes.",
+   "do": "printer_3d"
+  },
+  {
+   "title": "Pick the hole that grips",
+   "note": "Wear eye protection. A hard pin can chip or jump out when it is struck.\nStart a pin in the 3.3 hole and work down. Use a vise with soft jaws, or a small hammer and light taps.\nThe right hole takes the pin with firm pressure, shows no crack or white line, and you can't slide the pin out by hand.\nLeave it in overnight and check again, since PETG relaxes.\nA pin should turn freely in the HOOK hole.\nIf the best hole isn't {base.pin_hole as length (mm)}, change Hole that grips the hook pins in Base tray before you print the tray."
+  },
+  {
    "title": "Measure the adapter, tip and iron",
    "note": "This is a community project. PINE64 and Pine Store Ltd. don't own or run it. The pinecone is their logo, so selling prints with it needs their permission.\nMeasure before you print. The adapter's size is a guess, since none is published.\nThe tray has room for an adapter up to {base.adapter_l as length} long and {base.adapter_d as length} across.\nIt also fits an iron {base.iron_l as length} long and a tip {base.tip_l as length} long.\nIf yours is bigger, change that size in Base tray under Parts."
+  },
+  {
+   "title": "Keep the magnets away from children",
+   "note": "Small magnets are dangerous if swallowed. Two or more can pinch the gut and need emergency care.\nCount all eight, keep spares locked away, and check now and then that none has come loose.\nThe pockets are meant to keep them in even if the glue fails, but nobody has tested that.\nKeep them away from pacemakers and bank cards too."
   }
  ],
  "buy": [
@@ -38,7 +55,6 @@
    "name": "{material} filament, green",
    "parts": [
     "hook.part",
-    "latch.part",
     "name.part",
     "logo.part"
    ],
@@ -51,17 +67,37 @@
    "name": "{material} filament, blue",
    "parts": [
     "pad_high.part",
-    "pad_low.part"
+    "pad_low.part",
+    "ring.part"
    ],
-   "note": "About {parts.mass as mass}, for: {parts}. Or skip these and stick 3 mm foam inside the lid.",
+   "note": "About {parts.mass as mass}, for: {parts}",
+   "inputs": [
+    "material = TPU"
+   ]
+  },
+  {
+   "name": "{material} filament, green, soft",
+   "parts": [
+    "cap.part",
+    "foot.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}",
    "inputs": [
     "material = TPU"
    ]
   }
  ],
  "tools": [
-  "2.5 mm hex key",
-  "Calipers"
+  "2 mm hex key",
+  "Calipers",
+  "Marker pen",
+  "5-minute two-part epoxy",
+  "Isopropyl alcohol and a cloth",
+  "Fine sandpaper",
+  "Toothpick",
+  "2.5 mm hex key with a long arm, to push the pins out",
+  "Small hammer or a vise with soft jaws",
+  "Eye protection"
  ],
  "making": [
   {
@@ -74,7 +110,7 @@
    "steps": [
     {
      "title": "Print the hooks and try one",
-     "note": "Print these first. They're quick.\nPush one through a slot in your pegboard and slide it down.\nIt should drop behind the board freely, with about 1 mm to spare.\nIf it's tight or loose, change Pegboard thickness in Fold-out hook and print again.",
+     "note": "Print these first. They're quick.\nPush one through a slot in your pegboard and slide it down.\nIt should drop behind the board freely, with about 1 mm to spare.\nIf it's tight or loose, change Pegboard thickness in Fold-out hook and print again.\nThe hook should also click past a small bump when it folds into the tray. If it never clicks, it can swing out when the case stands on its end.",
      "do": "printer_3d"
     }
    ]
@@ -82,31 +118,65 @@
   {
    "parts": [
     "pad_high.part",
-    "pad_low.part"
+    "pad_low.part",
+    "ring.part"
    ],
    "inputs": [
     "method = print"
    ],
    "steps": [
     {
-     "title": "Print the soft pads",
-     "note": "Print these in flexible filament, standing on their sides as laid out, with a brim.\nGo slowly. The leaves are about 1 mm thick.\nNo flexible filament? Stick 3 mm soft foam inside the lid over each tool instead.",
+     "title": "Print the soft pads and ring",
+     "note": "Print these in flexible filament, the pads standing on their sides as laid out, with a brim.\nGo slowly. The leaves are under 1 mm thick.\nThe small ring goes under the lid. It slows the lid if someone flicks it open, so don't leave it out.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cap.part",
+    "foot.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the green buttons",
+     "note": "Print one screw cap and three corner buttons in green flexible filament, with the outer face on the bed.\nThey look alike from outside. The cap has a hollow ring on its back, and the corner buttons have a solid peg.",
      "do": "printer_3d"
     }
    ]
   }
  ],
  "flexible": [
-  "latch",
   "pad_tip_r",
   "pad_tip_l",
   "pad_iron_r",
-  "pad_iron_l"
+  "pad_iron_l",
+  "lid",
+  "hook_r",
+  "hook_l",
+  "magnet_lid",
+  "magnet_lid2",
+  "magnet_tray",
+  "magnet_tray2",
+  "magnet_lid_open",
+  "magnet_lid_open2",
+  "magnet_tray_open",
+  "magnet_tray_open2",
+  "ring",
+  "pin_hook_r",
+  "pin_hook_l",
+  "cap",
+  "foot_1",
+  "foot_2",
+  "foot_3"
  ],
  "steps": [
   {
    "title": "Set the hooks in the back",
-   "note": "Lay the tray with its back up.\nPut a hook in each recess, folded flat, with its barrel at the outer end.",
+   "note": "Lay the tray with its back up.\nPut a hook in each recess with its barrel at the outer end, then press the tip down until it clicks flat past the springy finger.\nCheck that you can see through the hook from the hole in the top edge.",
    "moves": [
     {
      "on": "base",
@@ -123,24 +193,126 @@
    ]
   },
   {
-   "title": "Drive the hook screws",
-   "note": "Drive a screw down each hole in the top edge, through the hook.\nThe screw cuts its own thread, so go slowly and keep it straight.\nStop when the head seats, then check that the hook swings.\nIf it binds, back off a quarter turn.",
+   "title": "Press in the hook pins",
+   "note": "Wear eye protection.\nStand the tray on its bottom edge on something firm. Use the two 24 mm pins.\nStart a pin in the hole in the top edge, then press it with a vise or light taps. Line up the hook with it as it goes through.\nUse a flat punch for the last bit, and stop when the pin is about 1.5 mm below the edge. It meets a step there.\nThen check that the hook swings freely.\nTo take a pin out, push the long arm of a 2.5 mm hex key up the hole in the bottom edge and tap until the pin stands out of the top, then pull it with pliers.",
    "moves": [
     {
      "add": [
-      "screw_hook_r",
-      "screw_hook_l"
+      "pin_hook_r",
+      "pin_hook_l"
      ],
      "on": "base",
      "from": "+z",
-     "by": "screw",
-     "with": "hex_key"
+     "by": "press",
+     "with": "hammer"
     }
    ]
   },
   {
-   "title": "Fit the latch to the lid",
-   "note": "The green lettering and logo print as part of the lid, so there's nothing to fit there.\nHold the latch between the two lugs on the lid, with its finger ridge at the front.\nDrive a screw in from the right until the head seats.\nThe latch should flip freely.",
+   "title": "Mark and clean the magnets",
+   "note": "You need eight 6 x 2 mm discs. Measure a few. The slots are meant for discs up to about 6.1 x 2.1 mm.\nStack all eight, so they grip each other. Put a pen mark on the top face, slide that magnet off, and mark the next one the same way.\nThe marked face is N on the letters in the tray and lid. All eight go in with the mark toward the front of the case.\nScuff the faces lightly, then wipe the magnets and the slots with isopropyl alcohol. Renew any mark that wipes off.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Glue in the four tray magnets",
+   "note": "Two go in the slot at the right end of the empty top row, one behind the other. The other two go in the two slots at the left end of the middle row. A small N is beside each spot.\nTry them dry first, and check each against its lid magnet. They must pull together.\nTwo-part epoxy that sets in 5 minutes suits this. E6000 also works, but it dries slowly because it needs air, so give it about 3 days.\nOpen a window and keep glue off your skin.\nPut a tiny dab at the closed end of the slot. Push the magnet in, mark toward you, with a toothpick until it clicks past its ridge. In the long slot, push the first one past both ridges, then add a dab and the second.\nNeighbors push each other apart a little, which is normal. Wipe off extra glue.",
+   "moves": [
+    {
+     "add": "magnet_tray",
+     "on": "base",
+     "from": "-x"
+    },
+    {
+     "add": "magnet_tray2",
+     "on": "base",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "magnet_tray_open",
+      "magnet_tray_open2"
+     ],
+     "on": "base",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Push the soft pads into the tray",
+   "note": "Turn the tray over. The two with the straight-ended long leaf go in the lower slots, with the long leaf toward the bottom row.\nThe other two go in the upper slots, with the bent leaf toward the top row.\nThey hold by squeeze, so no glue is needed, and they must sit below the tray's rim.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "-y"
+    },
+    {
+     "add": [
+      "pad_tip_r",
+      "pad_tip_l"
+     ],
+     "on": "base",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "pad_iron_r",
+      "pad_iron_l"
+     ],
+     "on": "base",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Try each tool in its row",
+   "note": "Use a cold iron and a cold tip. A hot tip softens the plastic.\nThe tip goes in the top row, the iron in the middle and the adapter at the bottom.\nPush each one in past the soft leaves and up and over the lip of its shelf.\nTo take one out, pinch it in the wide cutout, lift it about 4 mm and pull. The leaves bend out of the way.\nNo tool may stand above the tray's rim, or the lid will hit it.",
+   "moves": [
+    {
+     "add": "tip",
+     "on": "base",
+     "from": [
+      0,
+      -1,
+      0.6
+     ],
+     "past": [
+      "base"
+     ]
+    },
+    {
+     "add": "iron",
+     "on": "base",
+     "from": [
+      0,
+      -1,
+      0.2
+     ],
+     "past": [
+      "base"
+     ]
+    },
+    {
+     "add": "adapter",
+     "on": "base",
+     "from": [
+      0,
+      -1,
+      0.35
+     ],
+     "past": [
+      "base"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Glue in the four lid magnets",
+   "note": "Two go in the slot in the right edge, one behind the other, and two in the two slots in the top edge. A small S is beside each spot on the back.\nTry them with no glue first. Hold the lid over the tray and check that each pair pulls. If one pushes away, turn that magnet over. A single one the wrong way round cancels the hold.\nThen glue them like the tray magnets, marked face toward the lettering.\nKeep the lid off the tray until the glue has fully cured, or the magnets can pull each other loose. Go by the package, often about a day.",
    "moves": [
     {
      "add": [
@@ -151,85 +323,39 @@
      "from": "-y"
     },
     {
-     "add": "latch",
+     "add": "magnet_lid2",
+     "on": "lid",
+     "from": "+x"
+    },
+    {
+     "add": "magnet_lid",
+     "on": "lid",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "magnet_lid_open",
+      "magnet_lid_open2"
+     ],
      "on": "lid",
      "from": "+z"
-    },
-    {
-     "add": "screw_latch",
-     "on": "lid",
-     "from": "+x",
-     "by": "screw",
-     "with": "hex_key"
     }
    ]
   },
   {
-   "title": "Try each tool in its row",
-   "note": "Use a cold iron and a cold tip. A hot tip softens the plastic.\nTurn the tray over. The tip goes in the top row, the iron in the middle and the adapter at the bottom.\nSlide each in over the low lip at the front of its shelf, and let it drop behind.\nTo take one out, pinch it in the wide cutout, lift it a little and pull.",
+   "title": "Set the ring in the pivot seat",
+   "note": "Drop the ring into the round seat in the top left corner, with its narrow side down.",
    "moves": [
     {
+     "add": "ring",
      "on": "base",
-     "up": "-y"
-    },
-    {
-     "add": "tip",
-     "on": "base",
-     "from": [
-      0,
-      -1,
-      0.35
-     ]
-    },
-    {
-     "add": "iron",
-     "on": "base",
-     "from": [
-      0,
-      -1,
-      0.15
-     ]
-    },
-    {
-     "add": "adapter",
-     "on": "base",
-     "from": [
-      0,
-      -1,
-      0.35
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Push the soft pads into the lid",
-   "note": "The two with one long leaf go in the lower slots, with the long leaf toward the hinges.\nThe other two go in the upper slots, with the steeper leaf toward the latch.\nThey hold by squeeze, so no glue is needed. Pull one out to swap it.",
-   "moves": [
-    {
-     "on": "lid",
-     "up": "+y"
-    },
-    {
-     "add": [
-      "pad_tip_r",
-      "pad_tip_l"
-     ],
-     "on": "lid",
-     "from": "+y"
-    },
-    {
-     "add": [
-      "pad_iron_r",
-      "pad_iron_l"
-     ],
-     "on": "lid",
-     "from": "+y"
+     "from": "-y"
     }
    ]
   },
   {
    "title": "Set the lid on the tray",
-   "note": "Flip the latch open first.\nLower the lid so its hinge blocks sit between the tray's.\nLine up the holes at both ends.",
+   "note": "Hold the lid in its open position, hanging down at the left. The drawing shows it closed, but it won't go in that way, because the right edge has to swing in under the frame.\nLower its round boss into the seat and its pin into the curved groove. The magnets help it find its place.",
    "moves": [
     {
      "add": "lid",
@@ -239,32 +365,37 @@
    ]
   },
   {
-   "title": "Drive the hinge screws",
-   "note": "Drive one in from each side until the head seats.\nOpen and close the lid. If it's stiff, back off each screw a quarter turn.",
+   "title": "Drive the pivot screw",
+   "note": "Use the 16 mm button head screw and the 2 mm key. Don't use a longer one. It would come out through the back.\nDrive it until the lid turns with a light, even drag. The ring under it is what slows the lid.\nTighten it a little if the lid ever swings loosely, and back it off if it's stiff.\nThe head should sit just below the face. Don't force it. The threads are plastic.\nSwing the lid a few times and get this right now. The next step covers the screw.",
    "moves": [
     {
-     "add": [
-      "screw_hinge_r"
-     ],
+     "add": "screw_pivot",
      "on": "base",
-     "from": "+x",
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": [
-      "screw_hinge_l"
-     ],
-     "on": "base",
-     "from": "-x",
+     "from": "-y",
      "by": "screw",
      "with": "hex_key"
     }
    ]
   },
   {
+   "title": "Press on the four green buttons",
+   "note": "Do this last, once the lid swings the way you want.\nPress the cap with the hollow ring into the screw's recess, and the three solid ones into the other corners. Turn each notch where a pick can reach it.\nThe cap grips the lid, not the screw. To tighten the screw later, lift the cap off by its notch with a pick.\nIf a corner button is loose, add a tiny drop of E6000 or flexible glue. Don't glue the cap.\nThe case then rests on all four when it lies on its front.",
+   "moves": [
+    {
+     "add": [
+      "cap",
+      "foot_1",
+      "foot_2",
+      "foot_3"
+     ],
+     "on": "lid",
+     "from": "-y"
+    }
+   ]
+  },
+  {
    "title": "Hang it on the pegboard",
-   "note": "Clip the latch shut and swing both hooks straight out.\nPick two slots in one row, three slot spaces apart (120 mm).\nPush the hooks in, then slide the case down until it stops.\nTug it before you let go.\nWhen you close the lid later, hold the latch up and press the lid until it's shut. The pads push back lightly.",
+   "note": "Leave about 60 mm clear to the left of the case and 90 mm below it for the lid to swing.\nPull both hooks out of their clips and swing them straight out.\nPick two slots in one row, three slot spaces apart (120 mm).\nPush the hooks in, then slide the case down until it stops, and tug it before you let go.\nTo open it, put your thumb in the scoop, push down, and guide the lid until the magnets catch it. If you flick it open, it can jolt the tools out.\nTo close it, swing the lid up until it pulls itself shut.",
    "moves": [
     {
      "on": "base",

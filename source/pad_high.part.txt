@@ -1,23 +1,22 @@
 partdown 3
 part "Tip and iron pad" {
   use base = part("base.part")
-  use lid = part("lid.part")
   material "TPU"
   color "#3f7fd0"
   made by print(walls: 3, infill: 100)
   or made by cut, material "EVA foam" (density: 60 kg/m3)
 
   param width = 10 mm in 6..10 mm "Width"
-  param leaf = 1 mm in 0.8..1.4 mm "Leaf thickness"
-  // rough: drawn relaxed, so the leaves run into the tools here. Closing the lid bends them back
-  let tip_z = base.tip_low + 2.25 mm - lid.pad_high_z
-  let iron_z = base.iron_top - 2 mm - lid.pad_high_z
+  param leaf = 0.8 mm in 0.6..1.2 mm "Leaf thickness"
+  // rough: drawn relaxed, so the leaves run into the tools here. A tool bends them forward
+  let tip_z = base.tip_low + 2.25 mm - base.pad_high_z
+  let iron_z = base.iron_low - 0.2 mm + base.iron_h - base.pad_high_z
   sketch profile on yz(-width / 2) {
     // why: 0.3 mm wider than its slot, so the soft plastic squeezes in and stays without glue
-    plug = rect(3.8 mm, 2.7 mm, center: [0.6 mm, 0], corner: 0.4 mm)
-    head = rect(1.1 mm, 5 mm, center: [1.95 mm, 0], corner: 0.4 mm)
-    up = stroke([[1.95 mm, 1.5 mm], [2.2 mm, tip_z - 0.6 mm], [7.4 mm, tip_z + 2.6 mm]], width: leaf)
-    down = stroke([[1.95 mm, -1.5 mm], [2 mm, iron_z + 1 mm], [2.9 mm, iron_z - 4 mm]], width: leaf)
+    plug = rect(4.3 mm, 2.7 mm, center: [1.65 mm, 0], corner: 0.4 mm)
+    head = rect(1.2 mm, 4 mm, center: [-0.6 mm, 0], corner: 0.4 mm)
+    up = stroke([[-0.6 mm, 1 mm], [-0.6 mm, tip_z + 1.1 mm], [3.6 mm, tip_z + 2.3 mm]], width: leaf)
+    down = stroke([[-0.6 mm, -1 mm], [-0.6 mm, iron_z + 1 mm], [0.1 mm, iron_z - 3.6 mm]], width: leaf)
     pad = plug + head + up + down
   }
   body = extrude(profile, width)

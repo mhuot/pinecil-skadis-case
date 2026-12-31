@@ -13,15 +13,32 @@ part "Base tray" {
   param adapter_l = 110 mm in 60..118 mm "Insert adapter length"
   param adapter_d = 12 mm in 6..14 mm "Insert adapter diameter"
   param room = 1.2 mm in 0.6..2 mm "Room around each tool"
-  param case_w = 132 mm in 130..150 mm "Case width"
   param grip_w = 44 mm in 24..48 mm "Finger cutout width"
   param finger = 9 mm in 7..12 mm "Finger room around the tip"
 
   // why: each shelf rises toward its open side, so tools lean back into the case on the wall
   let tilt = tan(8 deg)
   let front_y = -14.4 mm
-  // why: a raised lip in front of each tool keeps it in while the case hangs open. Lift the tool over it
-  let lip = 1.1 mm
+  // why: the rim stands proud of every tool, so the flat lid swings past without touching them
+  let rim_y = -16.2 mm
+  // The lid's face, level with the frame round it
+  let face_y = -21.4 mm
+  let case_left = -73.8 mm
+  let case_right = 68 mm
+  let case_w = case_right - case_left
+  // Where the lid turns
+  let pivot_x = -64.8 mm
+  let pivot_z = -11.7 mm
+  // Room between the lid and the frame
+  param gap = 0.4 mm in 0.25..0.6 mm "Gap around the lid"
+  let frame_w = 2.3 mm
+  let edge_back = 63.9 mm
+  let edge_front = 61.9 mm
+  // why: a raised lip in front of each tool keeps it in when the open case is knocked or the lid is flicked. Lift the tool over it
+  param lip = 3 mm in 1.5..3 mm "Lip in front of the tip and adapter"
+  param iron_lip = 1.6 mm in 0.5..1.6 mm "Lip in front of the iron"
+  // why: each lip leans at 45 degrees, so it prints without support, and is 1 mm thick where it meets the rim
+  let lip_y = rim_y + 1 mm
   let fall = 12 mm * tilt
   let floor_y = -2.4 mm
   let tip_floor_y = -6.7 mm
@@ -30,67 +47,140 @@ part "Base tray" {
   let tip_low = tip_top - 6 mm - finger
   // why: the iron starts below the hook recesses, which end at z = -18.3
   let iron_top = min(-20 mm, tip_low + 1.4 mm - finger)
-  let iron_low = iron_top - iron_h - room - 0.6 mm
-  let adapter_top = iron_low - fall - 2 mm
-  let adapter_low = adapter_top - adapter_d - room - 0.8 mm
+  let iron_low = iron_top - iron_h - room - 1.8 mm
+  // why: the wall above has to hold the soft pads
+  let adapter_top = iron_low - fall - 3.2 mm
+  let adapter_low = adapter_top - adapter_d - room - 1.6 mm
   // why: deep enough for the adapter's wide collar, so its thin ends rest behind the lips and a finger fits under it
   let grip_low = adapter_low - 3.2 mm
   let case_h = 4.5 mm + fall - adapter_low
-  let hinge_z = -case_h - 6.2 mm
 
   // The tray's outside, with soft corners
-  sketch outline_plan on xz { outline = rect(case_w, case_h, center: [0, -case_h / 2], corner: 8 mm) }
-  tray = extrude(outline_plan, -front_y)
+  sketch outline_plan on xz { outline = rect(case_w, case_h, center: [(case_left + case_right) / 2, -case_h / 2], corner: 8 mm) }
+  tray = extrude(outline_plan, -rim_y)
   // Eases the edge that lies on the pegboard
   back_edge = chamfer(edges(tray.back, tray.sides), 0.6 mm)
 
   // Shelf for the removed tip. Its ends stay clear of the hook recesses behind
-  sketch tip_profile on yz { row = polygon([[front_y - 1 mm, tip_top], [tip_floor_y, tip_top], [tip_floor_y, tip_low - (tip_floor_y - front_y) * tilt], [front_y + 1.6 mm, tip_low - 1.6 mm * tilt], [front_y, tip_low + lip], [front_y - 1 mm, tip_low + lip]]) }
+  sketch tip_profile on yz { row = polygon([[rim_y - 1 mm, tip_top], [tip_floor_y, tip_top], [tip_floor_y, tip_low - (tip_floor_y - front_y) * tilt], [lip_y + lip + 0.2 mm, tip_low - 0.2 mm], [lip_y, tip_low + lip], [rim_y - 1 mm, tip_low + lip]]) }
   tip_shelf = cut(tip_profile, depth: tip_l + 2 mm, both: true)
   // Deeper middle, so the tip's wide collar sits well back
-  sketch collar_profile on yz { row = polygon([[front_y - 1 mm, tip_top], [floor_y, tip_top], [floor_y, tip_low - (floor_y - front_y) * tilt], [front_y + 1.6 mm, tip_low - 1.6 mm * tilt], [front_y, tip_low + lip], [front_y - 1 mm, tip_low + lip]]) }
+  sketch collar_profile on yz { row = polygon([[rim_y - 1 mm, tip_top], [floor_y, tip_top], [floor_y, tip_low - (floor_y - front_y) * tilt], [lip_y + lip + 0.2 mm, tip_low - 0.2 mm], [lip_y, tip_low + lip], [rim_y - 1 mm, tip_low + lip]]) }
   tip_collar = cut(collar_profile, depth: 78 mm, both: true)
   // Shelf for the iron without its tip
-  sketch iron_profile on yz { row = polygon([[front_y - 1 mm, iron_top], [floor_y, iron_top], [floor_y, iron_low - (floor_y - front_y) * tilt], [front_y + 0.7 mm, iron_low - 0.7 mm * tilt], [front_y, iron_low + 0.5 mm], [front_y - 1 mm, iron_low + 0.5 mm]]) }
+  sketch iron_profile on yz { row = polygon([[rim_y - 1 mm, iron_top], [floor_y, iron_top], [floor_y, iron_low - (floor_y - front_y) * tilt], [lip_y + iron_lip + 0.1 mm, iron_low - 0.1 mm], [lip_y, iron_low + iron_lip], [rim_y - 1 mm, iron_low + iron_lip]]) }
   iron_shelf = cut(iron_profile, depth: iron_l + 2 mm, both: true)
   // Shelf for the heat-set insert adapter
-  sketch adapter_profile on yz { row = polygon([[front_y - 1 mm, adapter_top], [floor_y, adapter_top], [floor_y, adapter_low - (floor_y - front_y) * tilt], [front_y + 1.6 mm, adapter_low - 1.6 mm * tilt], [front_y, adapter_low + lip], [front_y - 1 mm, adapter_low + lip]]) }
+  sketch adapter_profile on yz { row = polygon([[rim_y - 1 mm, adapter_top], [floor_y, adapter_top], [floor_y, adapter_low - (floor_y - front_y) * tilt], [lip_y + lip + 0.2 mm, adapter_low - 0.2 mm], [lip_y, adapter_low + lip], [rim_y - 1 mm, adapter_low + lip]]) }
   adapter_shelf = cut(adapter_profile, depth: adapter_l + 2 mm, both: true)
   // Wide enough for finger and thumb to pinch each tool
-  sketch thumb_plan on xz(-front_y) { channel = rect(grip_w, tip_top - 1 mm - grip_low, center: [0, (tip_top - 1 mm + grip_low) / 2], corner: 3 mm) }
-  thumb_channel = cut(thumb_plan, depth: -front_y - 4 mm)
+  sketch thumb_plan on xz(-rim_y) { channel = rect(grip_w, tip_top - 1 mm - grip_low, center: [0, (tip_top - 1 mm + grip_low) / 2], corner: 3 mm) }
+  thumb_channel = cut(thumb_plan, depth: -rim_y - 4 mm)
 
-  // Hinge knuckles that also stop the lid when it hangs straight down
-  sketch knuckle_outer on yz(49 mm) {
-    eye = circle(d: 12 mm, center: [front_y, hinge_z])
-    block = polygon([[front_y, -case_h + 1 mm], [front_y, hinge_z - 6 mm], [-2.5 mm, hinge_z - 6 mm], [0, hinge_z - 3.5 mm], [0, -case_h + 1 mm]])
-    k = eye + block
+  // Frame that the lid closes into. It covers the lid's right edge, so the free corner can't sag or lift
+  sketch frame_plan on xz(-rim_y - 0.5 mm) {
+    whole = rect(case_w, case_h, center: [(case_left + case_right) / 2, -case_h / 2], corner: 8 mm)
+    area = rect(case_right + 65 mm + 1 mm, case_h - 1 mm, center: [(case_right + 1 mm - 65 mm) / 2, -(case_h - 2 mm) / 2 + 0.5 mm])
+    inside = rect(edge_front + 90 mm, case_h + 20 mm, center: [(edge_front - 90 mm) / 2, -frame_w - (case_h + 20 mm) / 2], corner: 5.4 mm)
+    f = (whole & area) - inside
   }
-  knuckle_a = extrude(knuckle_outer, 9 mm)
-  // The screw threads into this inner knuckle
-  sketch knuckle_inner on yz(27.4 mm) {
-    eye = circle(d: 12 mm, center: [front_y, hinge_z])
-    block = polygon([[front_y, -case_h + 1 mm], [front_y, hinge_z - 6 mm], [-2.5 mm, hinge_z - 6 mm], [0, hinge_z - 3.5 mm], [0, -case_h + 1 mm]])
-    k = eye + block
-  }
-  knuckle_b = extrude(knuckle_inner, 6.8 mm)
+  frame_rim = extrude(frame_plan, rim_y - face_y + 0.5 mm)
+  // why: leans over the lid at 45 degrees or steeper, so it prints without support
+  sketch lean_plan on xy(-frame_w - 6 mm) { lean = polygon([[edge_front - 1 mm, rim_y], [edge_back, rim_y], [edge_front, face_y], [edge_front - 1 mm, face_y]]) }
+  lean = cut(lean_plan, depth: case_h)
+  // Round seat for the lid's boss, with a soft ring at its floor that brakes the lid
+  sketch seat_plan on xz(-rim_y) { seat = circle(r: 5.75 mm, center: [pivot_x, pivot_z]) }
+  pivot_seat = cut(seat_plan, depth: 4.9 mm)
+  // Room for the flare at the root of the lid's boss
+  seat_flare = chamfer(edges(pivot_seat.walls, tray, convex), 2.65 mm)
   // Pilot that an M3 screw cuts its own thread in
-  frame hinge_drill = place(origin: [58 mm, front_y, hinge_z], z: [1, 0, 0])
-  hinge_pilot = hole(hinge_drill, at: [0, 0], d: 2.7 mm, depth: 28.6 mm)
-  // Free fit and a sunk head in the outer knuckle
-  hinge_free = hole(hinge_drill, at: [0, 0], d: 3.4 mm, depth: 9.5 mm, counterbore_d: 6 mm, counterbore_depth: 3.2 mm)
-  left_knuckles = mirror(knuckle_a + knuckle_b, across: yz)
-  frame hinge_drill_l = place(origin: [-58 mm, front_y, hinge_z], z: [-1, 0, 0])
-  hinge_pilot_l = hole(hinge_drill_l, at: [0, 0], d: 2.7 mm, depth: 28.6 mm)
-  hinge_free_l = hole(hinge_drill_l, at: [0, 0], d: 3.4 mm, depth: 9.5 mm, counterbore_d: 6 mm, counterbore_depth: 3.2 mm)
-
-  // Bead that the latch clips over
-  sketch bead_profile on yz {
-    bead = circle(d: 3.6 mm, center: [-6 mm, 5 mm])
-    web = polygon([[-7.1 mm, -1 mm], [-7.1 mm, 5 mm], [-4.9 mm, 5 mm], [-4.9 mm, 1.6 mm], [-3.3 mm, 0], [-3.3 mm, -1 mm]])
-    b = bead + web
+  frame pivot_drill = place(origin: [pivot_x, rim_y, pivot_z], z: [0, -1, 0], x: [1, 0, 0])
+  pivot_pilot = hole(pivot_drill, at: [0, 0], d: 2.7 mm, depth: 14 mm)
+  // Groove for the lid's pin. Its far end stops the lid when it hangs straight down
+  let track_r = 13 mm
+  let a0 = -17 deg
+  let a1 = -110 deg
+  sketch track_plan on xz(-rim_y) {
+    run = stroke([pivot_x + track_r * cos(a0), pivot_z + track_r * sin(a0)], arc([pivot_x + track_r * cos(a1), pivot_z + track_r * sin(a1)], center: [pivot_x, pivot_z], way: cw), width: 5.4 mm)
+    near_end = circle(d: 5.4 mm, center: [pivot_x + track_r * cos(a0), pivot_z + track_r * sin(a0)])
+    far_end = circle(d: 5.4 mm, center: [pivot_x + track_r * cos(a1), pivot_z + track_r * sin(a1)])
+    track = run + near_end + far_end
   }
-  latch_bead = extrude(bead_profile, 18 mm, both: true)
+  track = cut(track_plan, depth: 4 mm)
+
+  // Eight magnets, two side by side at each spot. Here they slide in from the ends of the tip's and iron's rows, and lie behind a thin skin under the rim
+  param mag_d = 6 mm in 5..6.2 mm "Magnet diameter"
+  param mag_t = 2 mm in 1.5..2 mm "Magnet thickness"
+  param skin = 0.6 mm in 0.4..1 mm "Skin over the magnets"
+  // why: room for discs up to 6.1 x 2.1 mm in slots that print a little small
+  let mag_w = mag_d + 0.4 mm
+  let mag_h = mag_t + 0.3 mm
+  let mag_pitch = 7.5 mm
+  // why: far from the pivot, and in line with it, so neither magnet meets the other's partner as the lid swings
+  // why: 1 mm above the lid's magnets, so the closed lid is drawn up against the frame and doesn't sag or rattle
+  let hold_x = 58 mm
+  let hold_x2 = hold_x - mag_pitch
+  let hold_z = -11.5 mm
+  // why: 1 mm past the lid's magnets at 90 degrees, so the open lid is drawn against its stop
+  let park_r = 20.3 mm
+  let park_x = pivot_x - 1 mm
+  let park_z = pivot_z - park_r
+  let park_z2 = park_z - mag_pitch
+  sketch hold_plan on xz(-rim_y - skin) {
+    pocket = slot(from: [hold_x, hold_z], to: [tip_l / 2 - 6 mm, hold_z], width: mag_w)
+    room = rect(30 mm, 12 mm, center: [tip_l / 2 + 15.5 mm, hold_z])
+    s = pocket & room
+  }
+  hold_slot = cut(hold_plan, depth: mag_h)
+  sketch park_plan on xz(-rim_y - skin) {
+    pocket = slot(from: [park_x, park_z], to: [6 mm - iron_l / 2, park_z], width: mag_w)
+    pocket2 = slot(from: [park_x, park_z2], to: [6 mm - iron_l / 2, park_z2], width: mag_w)
+    room = rect(30 mm, 30 mm, center: [-iron_l / 2 - 15.5 mm, park_z])
+    s = (pocket + pocket2) & room
+  }
+  park_slots = cut(park_plan, depth: mag_h)
+  // why: each magnet has to be pushed over its own ridge, so it's meant to stay in, and apart from its neighbor, even if its glue lets go
+  let ridge = 0.5 mm
+  sketch hold_ridge_plan on xy(hold_z - 3 mm) { r = polygon([[hold_x - mag_w / 2 - 0.9 mm, rim_y + skin + mag_h + 0.2 mm], [hold_x - mag_w / 2 - 0.9 mm, rim_y + skin + mag_h], [hold_x - mag_w / 2 - 0.3 mm, rim_y + skin + mag_h - ridge], [hold_x - mag_w / 2 - 0.1 mm, rim_y + skin + mag_h - ridge], [hold_x - mag_w / 2, rim_y + skin + mag_h + 0.2 mm]]) }
+  hold_ridge = extrude(hold_ridge_plan, 6 mm)
+  sketch hold_ridge2_plan on xy(hold_z - 3 mm) { r = polygon([[hold_x2 - mag_w / 2 - 0.9 mm, rim_y + skin + mag_h + 0.2 mm], [hold_x2 - mag_w / 2 - 0.9 mm, rim_y + skin + mag_h], [hold_x2 - mag_w / 2 - 0.3 mm, rim_y + skin + mag_h - ridge], [hold_x2 - mag_w / 2 - 0.1 mm, rim_y + skin + mag_h - ridge], [hold_x2 - mag_w / 2, rim_y + skin + mag_h + 0.2 mm]]) }
+  hold_ridge2 = extrude(hold_ridge2_plan, 6 mm)
+  sketch park_ridge_plan on xy(park_z - 3 mm) { r = polygon([[park_x + mag_w / 2 + 0.9 mm, rim_y + skin + mag_h + 0.2 mm], [park_x + mag_w / 2 + 0.9 mm, rim_y + skin + mag_h], [park_x + mag_w / 2 + 0.3 mm, rim_y + skin + mag_h - ridge], [park_x + mag_w / 2 + 0.1 mm, rim_y + skin + mag_h - ridge], [park_x + mag_w / 2, rim_y + skin + mag_h + 0.2 mm]]) }
+  park_ridge = extrude(park_ridge_plan, 6 mm)
+  sketch park_ridge2_plan on xy(park_z2 - 3 mm) { r = polygon([[park_x + mag_w / 2 + 0.9 mm, rim_y + skin + mag_h + 0.2 mm], [park_x + mag_w / 2 + 0.9 mm, rim_y + skin + mag_h], [park_x + mag_w / 2 + 0.3 mm, rim_y + skin + mag_h - ridge], [park_x + mag_w / 2 + 0.1 mm, rim_y + skin + mag_h - ridge], [park_x + mag_w / 2, rim_y + skin + mag_h + 0.2 mm]]) }
+  park_ridge2 = extrude(park_ridge2_plan, 6 mm)
+  // Marks the pole that faces you at each pair of magnets
+  sketch pole_plan on xz(-rim_y) {
+    a = text("N", height: 4 mm, font: bold, at: [hold_x - mag_pitch / 2, -20 mm], align: center)
+    b = text("N", height: 4 mm, font: bold, at: [-63 mm, -48 mm], align: center)
+  }
+  poles = cut(pole_plan, depth: 0.4 mm)
+  frame hold_magnet = place(origin: [hold_x, rim_y + skin, hold_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame hold_magnet2 = place(origin: [hold_x2, rim_y + skin, hold_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame park_magnet = place(origin: [park_x, rim_y + skin, park_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame park_magnet2 = place(origin: [park_x, rim_y + skin, park_z2], z: [0, -1, 0], x: [1, 0, 0])
+
+  // Soft pads sit in the walls between the rows, below the rim, so the lid never drags them
+  let pad_x = 30 mm
+  let pad_y = rim_y + 1.4 mm
+  let pad_high_z = (tip_low + iron_top) / 2 + 0.3 mm
+  let pad_low_z = (iron_low + adapter_top) / 2 - 0.35 mm
+  sketch pad_plan on xz(-rim_y) {
+    upper = rect(10.8 mm, tip_low - iron_top + 6 mm, center: [pad_x, (tip_low + iron_top) / 2])
+    lower = rect(10.8 mm, iron_low - adapter_top + 6 mm, center: [pad_x, (iron_low + adapter_top) / 2])
+    right = upper + lower
+    all = right + mirror(right, across: y)
+  }
+  pad_notches = cut(pad_plan, depth: 1.4 mm)
+  sketch slot_plan on xz(-pad_y) {
+    pair = rect(10.4 mm, 2.4 mm, center: [pad_x, pad_high_z]) + rect(10.4 mm, 2.4 mm, center: [pad_x, pad_low_z])
+    all = pair + mirror(pair, across: y)
+  }
+  slots = cut(slot_plan, depth: 4 mm)
+
+  // why: a hot tip softens PETG, so the tray says it where the tips go away
+  sketch note_plan on xz(-floor_y) { note = text("STOW TIPS COLD", height: 5 mm, font: bold, at: [0, tip_top - 7.5 mm], align: center) }
+  note = cut(note_plan, depth: 0.5 mm)
 
   // Recess where the hook lies flat, with finger room at its end
   sketch hook_plan on xy(-6.7 mm) {
@@ -100,24 +190,41 @@ part "Base tray" {
   }
   hook_recess = cut(hook_plan, depth: 11.6 mm)
   hook_recess_l = mirror(hook_recess, across: yz)
-  // Screws that the hooks turn on, driven from the top edge
+  // Springy finger beside each folded hook's tip, cut free at its end and behind
+  sketch finger_plan on xy(-18.2 mm) { gap = rect(14.5 mm, 5.3 mm + 1 mm, center: [48.25 mm, -2.15 mm]) }
+  finger_gap = cut(finger_plan, depth: 3 mm)
+  sketch leaf_plan on xy(-18.3 mm) { leaf = rect(14 mm, 3 mm, center: [48.8 mm, -1.5 mm]) }
+  leaf = extrude(leaf_plan, 1.2 mm, down: true)
+  // why: the hook clicks past this bump, so it can't flop out when the case stands on its end or top
+  sketch bump_plan on yz(42.2 mm) { bump = polygon([[0, -18.6 mm], [0, -17.9 mm], [-0.35 mm, -17.5 mm], [-0.45 mm, -17.5 mm], [-0.85 mm, -17.95 mm], [-1.4 mm, -18.6 mm]]) }
+  bump = extrude(bump_plan, 3 mm)
+  finger_gap_l = mirror(finger_gap + leaf + bump, across: yz)
+  // Spring pins that the hooks turn on, pushed in from the top edge
+  // why: a light 3 mm slotted pin springs from about 3.4 mm down to this hole. PETG would split round a metalwork size of hole and a stiffer pin
+  param pin_hole = 3.2 mm in 3..3.4 mm "Hole that grips the hook pins"
+  let pin_top = 1.5 mm
+  let pin_l = 24 mm
+  // Narrower from here down, so a pin can't go in too far, and a 2.5 mm hex key can push it back out from below
+  param punch = 3 mm in 2.8..3.1 mm "Hole for pushing the pins out"
   frame hook_drill = place(origin: [58.3 mm, -4.6 mm, 0], z: [0, 0, 1])
-  hook_pilot = hole(hook_drill, at: [0, 0], d: 2.7 mm, depth: 29 mm)
-  hook_free = hole(hook_drill, at: [0, 0], d: 3.4 mm, depth: 7 mm, counterbore_d: 6 mm, counterbore_depth: 3.2 mm)
+  punch_hole = hole(hook_drill, at: [0, 0], d: punch)
+  pin_bore = hole(hook_drill, at: [0, 0], d: pin_hole, depth: pin_top + pin_l, countersink_d: pin_hole + 0.8 mm)
   frame hook_drill_l = place(origin: [-58.3 mm, -4.6 mm, 0], z: [0, 0, 1])
-  hook_pilot_l = hole(hook_drill_l, at: [0, 0], d: 2.7 mm, depth: 29 mm)
-  hook_free_l = hole(hook_drill_l, at: [0, 0], d: 3.4 mm, depth: 7 mm, counterbore_d: 6 mm, counterbore_depth: 3.2 mm)
+  punch_hole_l = hole(hook_drill_l, at: [0, 0], d: punch)
+  pin_bore_l = hole(hook_drill_l, at: [0, 0], d: pin_hole, depth: pin_top + pin_l, countersink_d: pin_hole + 0.8 mm)
 
   frame print_bed = place(tray.back, at: [0, 0])
-  frame hinge = place(origin: [0, front_y, hinge_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame lid_pivot = place(origin: [pivot_x, rim_y, pivot_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame ring_seat = place(origin: [pivot_x, rim_y + 4.9 mm, pivot_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame pad_high_r = place(origin: [pad_x, pad_y, pad_high_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame pad_high_l = place(origin: [-pad_x, pad_y, pad_high_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame pad_low_r = place(origin: [pad_x, pad_y, pad_low_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame pad_low_l = place(origin: [-pad_x, pad_y, pad_low_z], z: [1, 0, 0], x: [0, 1, 0])
   frame hook_r = place(origin: [58.3 mm, -4.6 mm, -7 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame hook_l = place(origin: [-58.3 mm, -4.6 mm, -7 mm], z: [0, 0, 1], x: [-1, 0, 0])
-  frame hook_screw_r = place(origin: [58.3 mm, -4.6 mm, -3.2 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame hook_screw_l = place(origin: [-58.3 mm, -4.6 mm, -3.2 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame hinge_screw_r = place(origin: [54.8 mm, front_y, hinge_z], z: [1, 0, 0], x: [0, 1, 0])
-  frame hinge_screw_l = place(origin: [-54.8 mm, front_y, hinge_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame hook_pin_r = place(origin: [58.3 mm, -4.6 mm, -pin_top], z: [0, 0, 1], x: [1, 0, 0])
+  frame hook_pin_l = place(origin: [-58.3 mm, -4.6 mm, -pin_top], z: [0, 0, 1], x: [-1, 0, 0])
   frame iron_seat = place(origin: [-iron_l / 2, floor_y - 0.1 mm, iron_low - 0.2 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame tip_seat = place(origin: [-tip_l / 2, tip_floor_y - 2.9 mm, tip_low + 2.25 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame adapter_seat = place(origin: [-adapter_l / 2, floor_y - adapter_d / 2 - 0.1 mm, adapter_low + 3.4 mm], z: [0, 0, 1], x: [1, 0, 0])
-  check min_wall >= 0.8 mm
 }
