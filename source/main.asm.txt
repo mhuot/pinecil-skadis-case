@@ -3,6 +3,7 @@ assembly "Pinecil SKADIS case" {
   use base = part("base.part")
   use lid = part("lid.part")
   use lettering = part("name.part")
+  use logo = part("logo.part")
   use latch = part("latch.part")
   use hook_r = part("hook.part")
   use hook_l = part("hook.part", mirror: yz)
@@ -20,6 +21,7 @@ assembly "Pinecil SKADIS case" {
   use adapter = part("adapter.part")
 
   joint lid_hinge = revolute(base.hinge, lid.hinge, same_way: true, limit: 0..180 deg, at: 0 deg)
+  joint logo_in = fixed(lid.name_seat, logo.seat, same_way: true)
   joint lettering_in = fixed(lid.name_seat, lettering.seat, same_way: true)
   joint latch_pivot = revolute(lid.latch_pivot, latch.pivot, same_way: true, limit: 0..100 deg, at: 0 deg)
   joint right_hook = revolute(base.hook_r, hook_r.pivot, same_way: true, limit: 0..90 deg, at: 90 deg)

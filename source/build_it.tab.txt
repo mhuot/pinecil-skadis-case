@@ -19,7 +19,7 @@
  "before": [
   {
    "title": "Measure the adapter, tip and iron",
-   "note": "Do this before you print. The adapter's size is a guess, since none is published.\nThe tray has room for an adapter up to {base.adapter_l as length} long and {base.adapter_d as length} across.\nIt also fits an iron {base.iron_l as length} long and a tip {base.tip_l as length} long.\nIf yours is bigger, change that size in Base tray under Parts."
+   "note": "This is a community project. PINE64 and Pine Store Ltd. don't own or run it. The pinecone is their logo, so selling prints with it needs their permission.\nMeasure before you print. The adapter's size is a guess, since none is published.\nThe tray has room for an adapter up to {base.adapter_l as length} long and {base.adapter_d as length} across.\nIt also fits an iron {base.iron_l as length} long and a tip {base.tip_l as length} long.\nIf yours is bigger, change that size in Base tray under Parts."
   }
  ],
  "buy": [
@@ -39,7 +39,8 @@
    "parts": [
     "hook.part",
     "latch.part",
-    "name.part"
+    "name.part",
+    "logo.part"
    ],
    "note": "About {parts.mass as mass}, for: {parts}",
    "inputs": [
@@ -139,10 +140,13 @@
   },
   {
    "title": "Fit the latch to the lid",
-   "note": "The green lettering prints as part of the lid, so there's nothing to fit there.\nHold the latch between the two lugs on the lid, with its finger ridge at the front.\nDrive a screw in from the right until the head seats.\nThe latch should flip freely.",
+   "note": "The green lettering and logo print as part of the lid, so there's nothing to fit there.\nHold the latch between the two lugs on the lid, with its finger ridge at the front.\nDrive a screw in from the right until the head seats.\nThe latch should flip freely.",
    "moves": [
     {
-     "add": "lettering",
+     "add": [
+      "lettering",
+      "logo"
+     ],
      "on": "lid",
      "from": "-y"
     },

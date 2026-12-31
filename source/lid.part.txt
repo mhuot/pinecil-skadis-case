@@ -93,6 +93,8 @@ part "Lid" {
   // Names the contents, in letters bold enough to print cleanly face down
   sketch name_plan on xz(-front_y) { name = text("Pinecil", height: name_h, font: bold, at: [20 mm, -h / 2 - name_h / 2], align: center) }
   name = cut(name_plan, depth: engrave)
+  // Pocket for the logo, filled level with the face in the second color
+  logo = cut(import: "logo.step")
   frame name_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 
   frame pad_high_r = place(origin: [pad_x, inner_y, pad_high_z], z: [1, 0, 0], x: [0, 1, 0])
