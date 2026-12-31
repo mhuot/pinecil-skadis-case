@@ -57,6 +57,13 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .need ul{padding-left:1.1em;max-width:34em}
 .need li{padding:.2em 0}
 .need li::marker{color:var(--blue)}
+.new{scroll-margin-top:1.5rem}
+.new .cols{display:grid;gap:2.5rem}
+.new h3{font-size:1.45rem;line-height:1.15;letter-spacing:-.015em;margin:0 0 .7rem}
+.new ol{margin:0;padding-left:1.4em;max-width:36em}
+.new li{padding:.25em 0}
+.new li::marker{color:var(--blue);font-weight:700}
+.new ol+p{margin-top:.8rem}
 .links{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;margin-top:1.1rem!important}
 .links a{padding:.35rem 0}
 .links .main{background:var(--green);color:var(--case);text-decoration:none;font-weight:600;font-size:1.25rem;padding:.7rem 1.1rem;border-radius:3px}
@@ -84,7 +91,8 @@ footer p{max-width:46em}
   h1{font-size:clamp(2.5rem,3.9vw,4.4rem)}
   h2{font-size:clamp(1.9rem,2.8vw,3rem)}
   .more{padding:6rem clamp(2rem,6vw,6rem) 3rem;grid-template-columns:1.25fr 1fr;column-gap:6vw}
-  .get{grid-column:1/-1}
+  .new,.get{grid-column:1/-1}
+  .new .cols{grid-template-columns:1fr 1fr;gap:3.5rem 6vw}
   .links{flex-direction:row;align-items:center;gap:1.6rem}
   footer{grid-column:1/-1;grid-template-columns:auto 1fr;gap:2.5rem}
 }

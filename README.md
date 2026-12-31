@@ -19,6 +19,14 @@ There's a [page with a 3D model you can turn and take apart](https://mhuot.githu
 
 The pinecone on the lid is PINE64's logo, a trademark of Pine Store Ltd. Their [brand policy](https://pine64.org/community/Brand_and_logo/) allows it on 3D files that are shared free of charge, and that's what this is. If you want to sell prints or anything else with the logo on it, you need their permission first.
 
+## New to this?
+
+A Pinecil is a small soldering iron from PINE64 with its own temperature control. You use it to join wires and electronic parts with melted solder, and it runs from a USB-C charger or a DC plug.
+
+Heat-set inserts are little metal sleeves with screw threads inside. You melt them into a 3D print with a soldering iron so screws have metal to grab instead of plastic. The adapter lets the Pinecil do that, and this case only stores it, it doesn't use any inserts itself.
+
+The [project page](https://mhuot.github.io/pinecil-skadis-case/#new) goes through how to use both. Either way, let the iron cool all the way before it goes in the case.
+
 ## Watch the magnets
 
 Small magnets are dangerous if a kid or a pet swallows them, two or more can pinch the gut and that's an emergency. Each one sits in a small printed carrier, trapped between a lip and a thin skin of plastic, and that's meant to keep it in even if the glue lets go. Nobody has tested that. Count all twelve when you start and lock up the four you take back off. Keep them away from pacemakers too.

@@ -46,6 +46,7 @@
       <h1>A soldering iron case that hangs on the pegboard</h1>
       <p>It holds a Pinecil, one short tip and the adapter for heat-set inserts. The lid shuts with magnets and swings out of your way when you push on it.</p>
       <p>Scroll down and I'll go through how the parts work together. You can drag the model around the whole time.</p>
+      <p>Never heard of a Pinecil? <a href="#new">Start here</a>.</p>
     </section>
     <section id="hooks" data-scene="hooks">
       <h2>Two hooks fold out of the back</h2>
@@ -119,6 +120,48 @@
       <li>5-minute two-part epoxy</li>
       <li>A SKÅDIS pegboard, or just a bench</li>
     </ul>
+  </section>
+
+  <section class="new" id="new">
+    <h2>New to all this?</h2>
+    <div class="cols">
+      <div>
+        <h3>What's a Pinecil?</h3>
+        <p>It's a soldering iron about the size of a fat marker, made by <a href="https://pine64.org/documentation/Pinecil/">PINE64</a>. Soldering is how you join wires and electronic parts. You heat the joint, melt a soft metal called solder into it and let it set.</p>
+        <p>The Pinecil has a tiny screen, two buttons and its own temperature control, so there's no big box to keep on the bench. The software on it is open source and it's called <a href="https://ralim.github.io/IronOS/">IronOS</a>. This case is for the V2.</p>
+        <p>There's no battery in it. It runs from a USB-C charger or a round DC plug. PINE64 says 12&nbsp;V and 3&nbsp;A is the bare minimum, and they recommend a 65&nbsp;W charger that does 20&nbsp;V. A laptop port will light up the screen but it won't heat the tip.</p>
+      </div>
+      <div>
+        <h3>How do you use it?</h3>
+        <ol>
+          <li>With the iron unplugged and cool, slide the tip all the way in and gently snug the little screw on top.</li>
+          <li>Plug it in and press the + button, the one nearest the tip. It starts heating.</li>
+          <li>Use + and − to change the temperature. It starts at 320&nbsp;°C. PINE64 suggests about 300 to 320&nbsp;°C for solder with lead in it and 350 to 365&nbsp;°C for lead-free.</li>
+          <li>Touch the tip to both parts of the joint. Feed the solder into the joint and not onto the tip. Take the solder away, then the iron, and hold still until it sets.</li>
+          <li>Hold the − button to turn the heat off, then unplug it.</li>
+        </ol>
+        <p>If you set it down for a while it drops to 150&nbsp;°C on its own. <strong>That will still burn you, and it's too hot for this case.</strong> Unplug it and let it cool all the way first.</p>
+        <p>Open a window, wear eye protection, wash your hands after and don't leave it plugged in when you walk away. PINE64 has a <a href="https://pine64.org/documentation/Pinecil/Usage/">longer guide</a>.</p>
+      </div>
+      <div>
+        <h3>What are heat-set inserts?</h3>
+        <p>They're little metal sleeves with screw threads on the inside and ridges on the outside. You melt one into a hole in a 3D printed part and now the part has metal threads. A screw that goes right into plastic wears the hole out after a while. With an insert you can take it apart and put it back together over and over.</p>
+        <p>The adapter in this case is from the <a href="https://www.prusa3d.com/product/ts100-101-soldering-adapter-tips-set/">CNC Kitchen tip set</a>. It turns the Pinecil into a tool for pushing them in, with tips for M2 to M8 and 1/4&nbsp;inch. You can do it with a regular pointed tip, but it's harder to keep straight and plastic can end up in the threads.</p>
+        <p>The case doesn't have any inserts in it. It only holds the adapter.</p>
+      </div>
+      <div>
+        <h3>How do you put one in?</h3>
+        <ol>
+          <li>Make the hole the size the insert maker tells you. It's a bit smaller than the insert, and a little extra depth gives the melted plastic somewhere to go.</li>
+          <li>Unplug the iron and let it cool, then put on the adapter with the tip that matches your insert.</li>
+          <li>Set it 10 to 20&nbsp;°C hotter than you printed the part, that's what <a href="https://www.prusa3d.com/en/product/threaded-inserts-set-standard-200-pcs/">Prusa suggests</a>. So if you printed PETG at 240&nbsp;°C, try 250 to 260&nbsp;°C.</li>
+          <li>Stand the insert in the hole, rest the tip in it and wait a few seconds. Let the heat and the weight of the iron do the work. Keep it straight.</li>
+          <li>Stop when it's flush and lift the iron straight up.</li>
+          <li>Let it cool completely before you put a screw in.</li>
+        </ol>
+        <p>Try it on a scrap print first.</p>
+      </div>
+    </div>
   </section>
 
   <section class="get">
