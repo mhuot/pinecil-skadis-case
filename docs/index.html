@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinecil SKÅDIS case</title>
+<meta name="description" content="A 3D printed case for a Pinecil soldering iron that hangs on a SKÅDIS pegboard. See how the hooks, magnets, lid and shelves work together.">
+<meta property="og:title" content="Pinecil SKÅDIS case">
+<meta property="og:description" content="A 3D printed case for a Pinecil soldering iron. The lid shuts with magnets and swings out of the way.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mhuot.github.io/pinecil-skadis-case/">
+<meta property="og:image" content="https://mhuot.github.io/pinecil-skadis-case/site/social.jpg">
+<meta property="og:image:alt" content="The case hanging on a pegboard with its lid open and the soldering iron on its shelf">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f6b3a">
+<link rel="icon" href="site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="site/vendor/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/style.css">
+<link rel="modulepreload" href="site/vendor/three.js">
+</head>
+<body>
+<a class="skip" href="#more">Skip the 3D model</a>
+<main>
+<div class="tour" id="tour">
+  <div class="stage" id="stage">
+    <nav class="jump" id="jump" aria-label="Features">
+      <a href="#hooks">Hooks</a><a href="#hang">Hang it</a><a href="#lid">Lid</a><a href="#scoop">Thumb scoop</a><a href="#magnets">Magnets</a><a href="#trays">Magnet trays</a><a href="#tools">Shelves</a><a href="#sides">Any side</a><a href="#face">Pinecone</a><a href="#apart">All the parts</a>
+    </nav>
+    <div class="window" id="window">
+    <img class="still" id="still" src="site/still.jpg" width="1200" height="1200" alt="The white case hanging on a blue pegboard with its lid swung open, showing the tip, the iron and the insert adapter on their shelves">
+    <canvas id="view" tabindex="0" role="img" aria-label="3D model of the case. Drag to turn it, or use the arrow keys."></canvas>
+    <svg class="leads" id="leads" aria-hidden="true"></svg>
+    <div class="labels" id="labels" aria-hidden="true"></div>
+    <button type="button" id="again" hidden>Play again</button>
+    </div>
+    <div class="controls" id="controls">
+      <label for="lid-range">Lid <output id="lid-out" for="lid-range">shut</output></label>
+      <input id="lid-range" type="range" min="0" max="90" step="1" value="0">
+      <label for="apart-range">Take apart</label>
+      <input id="apart-range" type="range" min="0" max="100" step="1" value="0" aria-valuetext="0 percent">
+    </div>
+  </div>
+
+  <div class="story">
+    <section id="top" data-scene="top">
+      <h1>A soldering iron case that hangs on the pegboard</h1>
+      <p>It holds a Pinecil, one short tip and the adapter for heat-set inserts. The lid shuts with magnets and swings out of your way when you push on it.</p>
+      <p>Scroll down and I'll go through how the parts work together. You can drag the model around the whole time.</p>
+    </section>
+    <section id="hooks" data-scene="hooks">
+      <h2>Two hooks fold out of the back</h2>
+      <p>They lie flat in the back until you want them, and a little bump keeps each one from flopping out. Push past the bump and the hook swings free.</p>
+      <p>Each hook turns on a spring pin, which is a steel tube with a slot down one side. The slot lets it squeeze into a slightly small hole and hold on by itself, so no screws back here.</p>
+    </section>
+    <section id="hang" data-scene="hang">
+      <h2>Push it in and let it drop</h2>
+      <p>The hooks go into two slots 120 mm apart, then the case drops about 6 mm and the tips catch behind the board. I drew them for a 6 mm board with 1 mm to spare.</p>
+      <p>The weight of the case is what keeps it there, and that matters for the next part.</p>
+    </section>
+    <section id="lid" data-scene="lid">
+      <h2>The lid swings down on one screw</h2>
+      <p>Most lids open up or out, and that could lift this case right off its hooks. This one turns a quarter circle and hangs beside the case, so opening it pushes the hooks down into the board.</p>
+      <p>The blue ring under the screw is soft TPU. It drags a little so the lid doesn't slam when it gets to the bottom.</p>
+    </section>
+    <section id="scoop" data-scene="scoop">
+      <h2>One thumb opens it</h2>
+      <p>Put your thumb in the scoop and push down. It's cut into the lid instead of sticking out, because I wanted the case to sit flat on every side.</p>
+      <p>Guide it down, don't flick it. A hard flick can throw the tools out.</p>
+    </section>
+    <section id="magnets" data-scene="magnets">
+      <h2>One set of magnets holds it shut, another holds it open</h2>
+      <p>The set at the top right only lines up when the lid is shut. The set by the screw only lines up when the lid is hanging down. Everything in between is just the lid's own weight.</p>
+      <p class="readout" id="readout" aria-live="polite">Holding it shut</p>
+      <p>Move the lid slider and watch which ones turn blue.</p>
+    </section>
+    <section id="trays" data-scene="trays">
+      <h2>The magnets ride in little trays</h2>
+      <p>I didn't want to glue loose magnets down a dark slot. So each pair goes in a tray first, on the bench where you can see it. The number says which slot it's for and the ring with a dot means the pen mark goes up. An empty ring means it goes down.</p>
+      <p>The tray slides in from the end and a small rib pops up in the window. Then the magnets are caught between a lip below and a thin skin of plastic above, so they should stay put even if the glue lets go.</p>
+    </section>
+    <section id="tools" data-scene="tools">
+      <h2>Each tool sits behind a lip</h2>
+      <p>The shelves lean back and have a lip along the front, so a bump on the board shouldn't knock anything out. The blue pads are soft and keep the tools from rattling.</p>
+      <p>To take the iron out, lift it over the lip and pull.</p>
+    </section>
+    <section id="sides" data-scene="sides">
+      <h2>Fold the hooks in and it sits flat on any side</h2>
+      <p>With the lid shut nothing sticks out except the four green buttons, and they're all the same height, so it rests level on those too. One of them is really a cap that hides the screw.</p>
+      <p>It does tip easily when it stands on a short end.</p>
+    </section>
+    <section id="face" data-scene="face">
+      <h2>The pinecone is part of the lid</h2>
+      <p>The letters and the pinecone are the first three layers of the lid in a second color, so there's nothing to peel off. There's also a one-color version with both of them cut into the face.</p>
+      <p>The pinecone is PINE64's logo. More on that at the bottom.</p>
+    </section>
+    <section id="apart" data-scene="apart">
+      <h2>Here's all of it</h2>
+      <p>One tray, one lid, two hooks, four magnet trays, four pads, one ring and four buttons. Add eight magnets, two pins and one screw and that's the whole thing.</p>
+      <p>Slide it back together and hang it up.</p>
+    </section>
+  </div>
+</div>
+
+<div class="more" id="more">
+  <section class="status">
+    <h2>I haven't printed this yet</h2>
+    <p>Everything here comes from the model, some math and simulation. The results are estimates and I haven't measured any of them on a real one. The adapter shelf is a guess too, because nobody publishes the size.</p>
+    <p><strong>Small magnets are dangerous if a kid or a pet swallows them.</strong> Two or more can pinch the gut and that's an emergency. Count them and lock up the spares.</p>
+    <p><strong>Let the iron and the tip cool before you put them away.</strong> PETG goes soft around a hot tip.</p>
+  </section>
+
+  <section class="need">
+    <h2>What you need</h2>
+    <ul>
+      <li>About 130 g of PETG and a few grams of TPU</li>
+      <li>Eight 6 x 2 mm neodymium disc magnets, plus four spares that hold things in place while the glue sets</li>
+      <li>Two 3 x 24 mm light-duty slotted spring pins</li>
+      <li>One M3 x 16 button head screw</li>
+      <li>5-minute two-part epoxy</li>
+      <li>A SKÅDIS pegboard, or just a bench</li>
+    </ul>
+  </section>
+
+  <section class="get">
+    <h2>Make one</h2>
+    <p>Print the two test pieces first, they'll tell you if the pins and the magnet trays fit on your printer.</p>
+    <p class="links">
+      <a class="main" href="https://github.com/mhuot/pinecil-skadis-case/tree/main/print">Print files</a>
+      <a href="https://github.com/mhuot/pinecil-skadis-case#readme">How to print and build it</a>
+      <a href="https://github.com/mhuot/pinecil-skadis-case/tree/main/cad">CAD files</a>
+      <a href="https://github.com/mhuot/pinecil-skadis-case/blob/main/LICENSE">Apache 2.0 license</a>
+    </p>
+  </section>
+
+  <footer>
+    <a class="pine" href="https://pine64.org"><img src="pine64-logo.svg" alt="PINE64" width="150"></a>
+    <div>
+      <p>This is a community project. PINE64 and Pine Store Ltd. don't own it, run it or endorse it. The pinecone on the lid is PINE64's logo, a trademark of Pine Store Ltd. Their <a href="https://pine64.org/community/Brand_and_logo/">brand policy</a> allows it on 3D files that are shared free of charge. If you want to sell anything with the logo on it, you need their permission first. It isn't covered by this project's license.</p>
+      <p>PINE64, Pinecil, SKÅDIS, IKEA and CNC Kitchen are names of their owners, who aren't affiliated with this project. The 3D view uses <a href="site/vendor/three-LICENSE.txt">three.js</a> and the type is <a href="site/vendor/familjen-grotesk-LICENSE.txt">Familjen Grotesk</a>.</p>
+    </div>
+  </footer>
+</div>
+</main>
+<script type="module" src="site/main.js"></script>
+</body>
+</html>

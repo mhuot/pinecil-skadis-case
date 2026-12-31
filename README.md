@@ -9,6 +9,7 @@ It holds the iron, one short tip taken off the iron, and the [CNC Kitchen adapte
 [![PINE64](docs/pine64-logo.svg)](https://pine64.org)
 
 This is a community project. PINE64 and Pine Store Ltd. don't own it or run it.
+There's a [page with a 3D model you can turn and take apart](https://mhuot.github.io/pinecil-skadis-case/), and I think that's the easiest way to see how it all works together.
 
 ![The case open, with the lid hanging at the left and the tip, the iron and the insert adapter each on a shelf behind blue pads](docs/open.png)
 
