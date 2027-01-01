@@ -105,6 +105,19 @@ The 3MF files in [`print/`](print/) are laid out for a Prusa MK4 and have the wa
 
 The pinecone and the lettering are cut 0.6 mm into the lid instead of filled with a second color. They only show as shadow, so I think a mid-tone like gray or green will read better than white or black. Everything else is the same and the parts swap between the two versions.
 
+### No TPU?
+
+You can swap the soft parts for things you can buy. I got these sizes from the model and haven't tried any of them.
+
+| Instead of | Use | Can you skip it? |
+| --- | --- | --- |
+| Friction ring | A rubber O-ring, 5 mm inside and 2 mm thick | No, without it the lid is loose on its screw and swings freely |
+| Pads | Craft foam 1.5 mm thick, cut in strips 10 mm wide. Push two into each slot back to back, then fold one toward the tool above and one toward the tool below | I wouldn't. The tools would rattle, and only the lips on the shelves would hold them with the lid open |
+| Corner buttons | Small stick-on rubber feet, or print the buttons in PETG and glue them in | Yes, the case still lies flat on its face |
+| Screw cap | Nothing | Yes, the screw head sits just below the face |
+
+Use feet of the same height on all four corners or none at all, or the case will rock. Foam melts easier than TPU, so let the iron cool all the way first. And don't print the pads or the ring in PETG, it's too stiff for either one.
+
 ## Putting it together
 
 1. Set the hooks in the back of the tray with the barrel at the outer end and press them down until they click flat.
